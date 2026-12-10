@@ -19,6 +19,7 @@
       <a href="#hakkinda">Zirve</a>
       <a href="#konusmaci">Konuşmacı</a>
       <a href="#program">Program</a>
+      <a href="#katilim">Katılım</a>
       <a href="#ulasim">Ulaşım</a>
       <a href="#sss">SSS</a>
       <a href="#kayit" class="btn btn-sm">Kayıt Ol</a>
@@ -107,24 +108,77 @@
   </div>
 </section>
 
-<section id="kayit" class="section register">
-  <div class="container register-inner">
-    <div>
-      <p class="eyebrow light">Kayıt</p>
-      <h2>Yerinizi ayırtın</h2>
-      <p>Kayıt formu çok yakında açılacak. Açıldığında haber almak için bilgilerinizi bırakın.</p>
+<section id="katilim" class="section alt">
+  <div class="container">
+    <p class="eyebrow">Katılım şartları</p>
+    <h2>Kimler katılabilir?</h2>
+    <p class="intro">Zirve, alanında ileri düzeydeki öğrencilere ve genç meslektaşlarımıza yöneliktir. Katılım aşağıdaki şartları taşıyanlarla sınırlıdır.</p>
+    <div class="cards">
+      <div class="card"><div class="ico">🎓</div><h3>Bölüm</h3><p><strong>Psikoloji</strong> veya <strong>Psikolojik Danışmanlık ve Rehberlik (PDR)</strong></p></div>
+      <div class="card"><div class="ico">📚</div><h3>Sınıf</h3><p><strong>3. ve 4. sınıf</strong> öğrencileri</p></div>
+      <div class="card"><div class="ico">🏅</div><h3>Mezunlar</h3><p>Psikoloji ve PDR bölümü <strong>mezunları</strong></p></div>
+      <div class="card"><div class="ico">📄</div><h3>Gerekli belge</h3><p>e-Devlet'ten alınmış <strong>barkodlu Öğrenci Belgesi</strong> veya <strong>Mezun Belgesi</strong></p></div>
     </div>
-    <form class="form" id="form">
-      <input required name="ad" placeholder="Ad Soyad">
-      <input required type="email" name="eposta" placeholder="E-posta">
-      <select name="durum" required>
-        <option value="">Katılımcı türü</option>
-        <option>Öğrenci</option><option>Akademisyen</option>
-        <option>Ruh sağlığı profesyoneli</option><option>Diğer</option>
-      </select>
-      <button class="btn" type="submit">Haber Ver</button>
-      <p class="form-msg" id="formMsg" hidden>✅ Teşekkürler! Kayıt açıldığında size haber vereceğiz.</p>
-    </form>
+
+    <div class="events">
+      <div class="event">
+        <span class="tag free">Ücretsiz</span>
+        <h3>Seminer ve Panel</h3>
+        <p>Dr. Tayyab Rashid'in “Acıdan Güce: Travma, Dayanıklılık ve İyileşme” konuşması ve panel.</p>
+        <ul class="checks">
+          <li><strong>400 kişilik</strong> kontenjan</li>
+          <li>Sisteme kayıt olmanız yeterlidir</li>
+          <li>Ödeme veya dekont gerekmez</li>
+          <li>Etkinlik girişinde öğrenci kartı veya e-Devlet belgesi gösterilir</li>
+        </ul>
+      </div>
+      <div class="event paid">
+        <span class="tag">Ücretli</span>
+        <h3>Atölye</h3>
+        <p>Uygulamalı atölye çalışması. Konu, ücret ve kontenjan yakında duyurulacak.</p>
+        <ul class="checks">
+          <li>Panelden bağımsız, isteğe bağlı katılım</li>
+          <li>Aynı katılım şartları geçerlidir</li>
+          <li>Ücret banka havalesi veya EFT ile ödenir</li>
+          <li><strong>Dekont ile e-Devlet belgesi tek PDF</strong> olarak yüklenir</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kayit" class="section register">
+  <div class="container">
+    <p class="eyebrow light">Kayıt</p>
+    <h2>Adım adım kayıt</h2>
+    <p class="reg-lead">Kayıtlar Necmettin Erbakan Üniversitesi <strong>Kongre Yönetim Sistemi (KSYS)</strong> üzerinden alınır. Katılım belgeleri de bu sistemden verilir.</p>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="panel" role="tab">Seminer ve Panel (Ücretsiz)</button>
+      <button class="tab" data-tab="atolye" role="tab">Atölye (Ücretli)</button>
+    </div>
+
+    <ol class="steps" data-panel="panel">
+      <li><b>1</b><div><h4>KSYS'ye üye olun</h4><p>Ad, e-posta ve telefon bilgilerinizi girin. <strong>Kurum</strong> ve <strong>Bölüm</strong> alanlarını doğru seçin. E-postanıza gelen bağlantıyla hesabınızı doğrulayın.</p></div></li>
+      <li><b>2</b><div><h4>Zirveye kaydolun</h4><p>Kongreler listesinden TRAUM Zirvesi'ni açın ve <strong>Kongreye Kayıt Ol</strong> düğmesine basın.</p></div></li>
+      <li><b>3</b><div><h4>Katılım türünü seçin</h4><p><strong>Seminer ve Panel (Ücretsiz)</strong> seçeneğini işaretleyin. Açıklama kutusuna <em>bölümünüzü ve sınıfınızı</em> (ör. Psikoloji, 4. sınıf / mezun) yazın.</p></div></li>
+      <li><b>4</b><div><h4>Kaydı tamamlayın</h4><p>Ücretsiz katılımda dekont gerekmez. Kaydınız tamamlanmıştır. ✅</p></div></li>
+      <li><b>5</b><div><h4>Etkinlik günü</h4><p>Girişte <strong>öğrenci kartınızı veya e-Devlet belgenizi</strong> gösterin. Katılımınız işaretlendikten sonra <strong>katılım belgeniz</strong> KSYS'den indirilebilir.</p></div></li>
+    </ol>
+
+    <ol class="steps" data-panel="atolye" hidden>
+      <li><b>1</b><div><h4>KSYS'ye üye olun ve zirveye kaydolun</h4><p>Panel adımlarındaki gibi üye olun ve zirveye kaydolun. Katılım türü olarak <strong>Atölye</strong> seçeneğini işaretleyin.</p></div></li>
+      <li><b>2</b><div><h4>Ücreti ödeyin</h4><p>KSYS'de gösterilen <strong>banka hesabına</strong> atölye ücretini havale veya EFT ile gönderin. Açıklamaya adınızı ve soyadınızı yazın.</p></div></li>
+      <li><b>3</b><div><h4>Belgelerinizi hazırlayın</h4><p>Bankadan <strong>dekontu</strong>, e-Devlet'ten <strong>barkodlu Öğrenci veya Mezun Belgesi</strong>ni indirin. İkisini <strong>tek PDF</strong>'te birleştirin (en fazla 4 MB).</p></div></li>
+      <li><b>4</b><div><h4>Dekontu yükleyin</h4><p>KSYS'de <strong>Hızlı İşlemler → Dekont Yükle</strong> ekranından PDF'inizi yükleyin. Durum <em>Onay Bekliyor</em> olur.</p></div></li>
+      <li><b>5</b><div><h4>Onayı bekleyin</h4><p>Ödemeniz ve belgeniz kontrol edilir. Onaylanınca bildirim alırsınız ve kaydınız kesinleşir. Reddedilirse sebebi ekranda yazar ve yeniden yükleyebilirsiniz.</p></div></li>
+    </ol>
+
+    <div class="reg-cta">
+      <a href="#" class="btn" id="ksysLink" aria-disabled="true">KSYS Kayıt Sayfası · Çok Yakında</a>
+      <a href="https://www.turkiye.gov.tr/yok-ogrenci-belgesi-sorgulama" target="_blank" rel="noopener" class="btn btn-ghost light">e-Devlet Öğrenci Belgesi ↗</a>
+      <a href="https://www.turkiye.gov.tr/yok-mezun-belgesi-sorgulama" target="_blank" rel="noopener" class="btn btn-ghost light">e-Devlet Mezun Belgesi ↗</a>
+    </div>
   </div>
 </section>
 
@@ -144,10 +198,14 @@
   <div class="container narrow">
     <p class="eyebrow">SSS</p>
     <h2>Sık sorulan sorular</h2>
-    <details><summary>Zirveye kimler katılabilir?</summary><p>Ruh sağlığı profesyonelleri, akademisyenler, eğitimciler ve psikoloji alanıyla ilgilenen tüm öğrenciler katılabilir.</p></details>
-    <details><summary>Katılım ücretli mi?</summary><p>Kayıt ayrıntıları kısa süre içinde duyurulacak.</p></details>
+    <details><summary>Zirveye kimler katılabilir?</summary><p>Psikoloji ve PDR bölümlerinin 3. ve 4. sınıf öğrencileri ile bu bölümlerin mezunları katılabilir.</p></details>
+    <details><summary>Katılım ücretli mi?</summary><p>Seminer ve panel <strong>ücretsizdir</strong>, KSYS'ye kayıt olmanız yeterlidir. Atölye ise <strong>ücretlidir</strong>, ücret yakında duyurulacak.</p></details>
+    <details><summary>Dekont nedir, nasıl alırım?</summary><p>Dekont, banka havalesi veya EFT yaptığınızda bankanın verdiği ödeme makbuzudur. İnternet veya mobil bankacılıkta işlem geçmişinden “Dekont” seçeneğiyle PDF olarak indirebilirsiniz. Yalnızca ücretli atölye için gereklidir.</p></details>
+    <details><summary>Hangi belgeyi yüklemeliyim?</summary><p>Öğrenciler e-Devlet'ten <strong>barkodlu Öğrenci Belgesi</strong>, mezunlar <strong>Mezun Belgesi</strong> almalıdır. Belgede bölümünüz ve sınıfınız görünmelidir. Atölye için bu belgeyi dekontla birlikte tek PDF olarak yükleyin.</p></details>
+    <details><summary>İki PDF'i nasıl birleştiririm?</summary><p>Ücretsiz çevrimiçi “PDF birleştirme” araçlarını veya telefonunuzdaki tarayıcı uygulamalarını kullanabilirsiniz. Dosya en fazla 4 MB olmalıdır.</p></details>
+    <details><summary>Hem panele hem atölyeye katılabilir miyim?</summary><p>Evet. Atölye kaydı yaptıranlar panele de katılabilir. Kayıt türleriyle ilgili ayrıntılar KSYS'de yer alacaktır.</p></details>
+    <details><summary>Katılım belgesi verilecek mi?</summary><p>Evet. Etkinlik günü katılımınız işaretlendikten sonra katılım belgenizi KSYS'den indirebilirsiniz.</p></details>
     <details><summary>Konuşma hangi dilde olacak?</summary><p>Ayrıntılar program duyurusuyla birlikte paylaşılacak.</p></details>
-    <details><summary>Katılım belgesi verilecek mi?</summary><p>Bilgilendirme program duyurusuyla birlikte yapılacak.</p></details>
   </div>
 </section>
 
