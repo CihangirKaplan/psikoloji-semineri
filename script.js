@@ -3,6 +3,7 @@ const target = new Date('2026-12-28T09:00:00+03:00');
 const pad = n => String(n).padStart(2, '0');
 function tick() {
   const diff = Math.max(0, target - new Date());
+  if (!diff) { const c = document.getElementById('countdown'); c.classList.add('done'); c.textContent = '🎉 Zirve başladı!'; return; }
   document.getElementById('cd-d').textContent = Math.floor(diff / 864e5);
   document.getElementById('cd-h').textContent = pad(Math.floor(diff / 36e5) % 24);
   document.getElementById('cd-m').textContent = pad(Math.floor(diff / 6e4) % 60);
@@ -13,7 +14,7 @@ tick(); setInterval(tick, 1000);
 // Menü
 const nav = document.getElementById('nav');
 const menu = document.getElementById('menu');
-window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40));
+
 document.getElementById('menuBtn').onclick = () => menu.classList.toggle('open');
 menu.querySelectorAll('a').forEach(a => a.onclick = () => menu.classList.remove('open'));
 
@@ -32,3 +33,47 @@ if (KSYS_URL) {
 } else {
   ksys.onclick = e => e.preventDefault();
 }
+
+// Kaydırma: menü gölgesi, ilerleme çubuğu, yukarı düğmesi, mobil kayıt çubuğu, aktif menü
+const links = [...menu.querySelectorAll('a[href^="#"]:not(.btn)')];
+const sections = links.map(a => document.querySelector(a.getAttribute('href')));
+function onScroll() {
+  const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+  nav.classList.toggle('scrolled', y > 40);
+  document.getElementById('progress').style.width = (y / h * 100) + '%';
+  document.getElementById('toTop').classList.toggle('show', y > 600);
+  const kayit = document.getElementById('kayit').getBoundingClientRect();
+  document.getElementById('mobileCta').classList.toggle('show', y > 500 && (kayit.top > innerHeight || kayit.bottom < 0));
+  let cur = -1; sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 140) cur = i; });
+  links.forEach((a, i) => a.classList.toggle('active', i === cur));
+}
+addEventListener('scroll', onScroll, {passive: true}); onScroll();
+document.getElementById('toTop').onclick = () => scrollTo({top: 0, behavior: 'smooth'});
+
+// Kaydırınca beliren öğeler
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Kısa bildirim
+function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2500); }
+
+// Takvime ekle (.ics dosyası indirir; saat belli olunca DTSTART/DTEND güncellenmeli)
+document.getElementById('calBtn').onclick = () => {
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//TRAUM//Zirve//TR','BEGIN:VEVENT','UID:traum-2026@zirve',
+    'DTSTAMP:20261210T000000Z','DTSTART;VALUE=DATE:20261228','DTEND;VALUE=DATE:20261229',
+    'SUMMARY:TRAUM Uluslararası Psikolojik Dayanıklılık Zirvesi',
+    'DESCRIPTION:Dr. Tayyab Rashid - Acıdan Güce: Travma\\, Dayanıklılık ve İyileşme. ' + location.href,
+    'LOCATION:Necmettin Erbakan Üniversitesi Ahmet Keleşoğlu Kütüphanesi\\, Konya','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ics], {type: 'text/calendar'}));
+  a.download = 'TRAUM-Zirve-2026.ics'; a.click();
+  toast('Takvim dosyası indirildi 📅');
+};
+
+// Paylaş
+const shareText = 'TRAUM Uluslararası Psikolojik Dayanıklılık Zirvesi · 28 Aralık 2026 · Konya · Dr. Tayyab Rashid';
+document.getElementById('waBtn').href = 'https://wa.me/?text=' + encodeURIComponent(shareText + ' ' + location.href);
+document.getElementById('shareBtn').onclick = async () => {
+  if (navigator.share) { try { await navigator.share({title: 'TRAUM Zirve 2026', text: shareText, url: location.href}); } catch (e) {} }
+  else { await navigator.clipboard.writeText(location.href); toast('Bağlantı kopyalandı 🔗'); }
+};

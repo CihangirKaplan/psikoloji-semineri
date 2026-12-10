@@ -7,9 +7,17 @@
 <meta name="description" content="TRAUM Uluslararası Psikolojik Dayanıklılık Zirvesi, 28 Aralık 2026, Necmettin Erbakan Üniversitesi Ahmet Keleşoğlu Kütüphanesi, Konya. Davetli konuşmacı: Dr. Tayyab Rashid.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#1f3b73">
+<meta property="og:title" content="TRAUM Uluslararası Psikolojik Dayanıklılık Zirvesi">
+<meta property="og:description" content="28 Aralık 2026 · Konya · Dr. Tayyab Rashid ile “Acıdan Güce: Travma, Dayanıklılık ve İyileşme”">
+<meta property="og:image" content="img/rashid-2.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231f3b73'/><text x='32' y='44' font-family='Arial' font-weight='800' font-size='34' fill='%23f2a541' text-anchor='middle'>T</text></svg>">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a href="#hakkinda" class="skip">İçeriğe geç</a>
+<div class="progress" id="progress"></div>
 
 <header class="nav" id="nav">
   <div class="container nav-inner">
@@ -42,6 +50,11 @@
         <a href="#kayit" class="btn">Kayıt Ol</a>
         <a href="#konusmaci" class="btn btn-ghost">Konuşmacıyı Tanı</a>
       </div>
+      <div class="mini-actions">
+        <button class="chip" id="calBtn">📅 Takvime ekle</button>
+        <button class="chip" id="shareBtn">🔗 Paylaş</button>
+        <a class="chip" id="waBtn" target="_blank" rel="noopener">💬 WhatsApp'ta gönder</a>
+      </div>
       <div class="countdown" id="countdown" aria-label="Zirveye kalan süre">
         <div><b id="cd-d">0</b><small>Gün</small></div>
         <div><b id="cd-h">0</b><small>Saat</small></div>
@@ -56,16 +69,23 @@
   </div>
 </section>
 
+<div class="quick container">
+  <a href="#katilim" class="q"><span>🎟️</span><div><b>Seminer ve Panel</b><small>Ücretsiz · 400 kişilik kontenjan</small></div></a>
+  <a href="#katilim" class="q"><span>🛠️</span><div><b>Atölye</b><small>Ücretli · isteğe bağlı</small></div></a>
+  <a href="#sss" class="q"><span>🎓</span><div><b>Katılım belgesi</b><small>KSYS üzerinden verilir</small></div></a>
+  <a href="#katilim" class="q"><span>✅</span><div><b>Kimler katılabilir?</b><small>Psikoloji ve PDR · 3-4. sınıf ve mezunlar</small></div></a>
+</div>
+
 <section id="hakkinda" class="section">
   <div class="container">
     <p class="eyebrow">Zirve hakkında</p>
     <h2>Travmadan büyümeye, acıdan güce</h2>
     <p class="intro">TRAUM Uluslararası Psikolojik Dayanıklılık Zirvesi; travma, psikolojik dayanıklılık ve iyileşme alanında bilimsel bilgiyi ve uygulamayı bir araya getiriyor. Zirvenin davetli konuşmacısı, Pozitif Psikoterapi'yi Martin Seligman ile birlikte geliştiren Dr. Tayyab Rashid. Tüm meslektaşlarımızı ve öğrencilerimizi davet ediyoruz.</p>
     <div class="cards">
-      <div class="card"><div class="ico">🧠</div><h3>Travma</h3><p>Travmatik yaşantıları anlamak ve sonrasında neler olduğunu görmek.</p></div>
-      <div class="card"><div class="ico">🌱</div><h3>Dayanıklılık</h3><p>Zorluklar karşısında bireysel ve toplumsal gücü geliştirmek.</p></div>
-      <div class="card"><div class="ico">💙</div><h3>İyileşme</h3><p>Pozitif psikoterapi yaklaşımıyla iyi oluşa giden yollar.</p></div>
-      <div class="card"><div class="ico">🎓</div><h3>Kimler için?</h3><p>Ruh sağlığı profesyonelleri, akademisyenler, eğitimciler ve öğrenciler.</p></div>
+      <div class="card reveal"><div class="ico">🧠</div><h3>Travma</h3><p>Travmatik yaşantıları anlamak ve sonrasında neler olduğunu görmek.</p></div>
+      <div class="card reveal"><div class="ico">🌱</div><h3>Dayanıklılık</h3><p>Zorluklar karşısında bireysel ve toplumsal gücü geliştirmek.</p></div>
+      <div class="card reveal"><div class="ico">💙</div><h3>İyileşme</h3><p>Pozitif psikoterapi yaklaşımıyla iyi oluşa giden yollar.</p></div>
+      <div class="card reveal"><div class="ico">🎓</div><h3>Kimler için?</h3><p>Ruh sağlığı profesyonelleri, akademisyenler, eğitimciler ve öğrenciler.</p></div>
     </div>
   </div>
 </section>
@@ -114,14 +134,14 @@
     <h2>Kimler katılabilir?</h2>
     <p class="intro">Zirve, alanında ileri düzeydeki öğrencilere ve genç meslektaşlarımıza yöneliktir. Katılım aşağıdaki şartları taşıyanlarla sınırlıdır.</p>
     <div class="cards">
-      <div class="card"><div class="ico">🎓</div><h3>Bölüm</h3><p><strong>Psikoloji</strong> veya <strong>Psikolojik Danışmanlık ve Rehberlik (PDR)</strong></p></div>
-      <div class="card"><div class="ico">📚</div><h3>Sınıf</h3><p><strong>3. ve 4. sınıf</strong> öğrencileri</p></div>
-      <div class="card"><div class="ico">🏅</div><h3>Mezunlar</h3><p>Psikoloji ve PDR bölümü <strong>mezunları</strong></p></div>
-      <div class="card"><div class="ico">📄</div><h3>Gerekli belge</h3><p>e-Devlet'ten alınmış <strong>barkodlu Öğrenci Belgesi</strong> veya <strong>Mezun Belgesi</strong></p></div>
+      <div class="card reveal"><div class="ico">🎓</div><h3>Bölüm</h3><p><strong>Psikoloji</strong> veya <strong>Psikolojik Danışmanlık ve Rehberlik (PDR)</strong></p></div>
+      <div class="card reveal"><div class="ico">📚</div><h3>Sınıf</h3><p><strong>3. ve 4. sınıf</strong> öğrencileri</p></div>
+      <div class="card reveal"><div class="ico">🏅</div><h3>Mezunlar</h3><p>Psikoloji ve PDR bölümü <strong>mezunları</strong></p></div>
+      <div class="card reveal"><div class="ico">📄</div><h3>Gerekli belge</h3><p>e-Devlet'ten alınmış <strong>barkodlu Öğrenci Belgesi</strong> veya <strong>Mezun Belgesi</strong></p></div>
     </div>
 
     <div class="events">
-      <div class="event">
+      <div class="event reveal">
         <span class="tag free">Ücretsiz</span>
         <h3>Seminer ve Panel</h3>
         <p>Dr. Tayyab Rashid'in “Acıdan Güce: Travma, Dayanıklılık ve İyileşme” konuşması ve panel.</p>
@@ -132,7 +152,7 @@
           <li>Etkinlik girişinde öğrenci kartı veya e-Devlet belgesi gösterilir</li>
         </ul>
       </div>
-      <div class="event paid">
+      <div class="event paid reveal">
         <span class="tag">Ücretli</span>
         <h3>Atölye</h3>
         <p>Uygulamalı atölye çalışması. Konu, ücret ve kontenjan yakında duyurulacak.</p>
@@ -198,24 +218,42 @@
   <div class="container narrow">
     <p class="eyebrow">SSS</p>
     <h2>Sık sorulan sorular</h2>
-    <details><summary>Zirveye kimler katılabilir?</summary><p>Psikoloji ve PDR bölümlerinin 3. ve 4. sınıf öğrencileri ile bu bölümlerin mezunları katılabilir.</p></details>
-    <details><summary>Katılım ücretli mi?</summary><p>Seminer ve panel <strong>ücretsizdir</strong>, KSYS'ye kayıt olmanız yeterlidir. Atölye ise <strong>ücretlidir</strong>, ücret yakında duyurulacak.</p></details>
-    <details><summary>Dekont nedir, nasıl alırım?</summary><p>Dekont, banka havalesi veya EFT yaptığınızda bankanın verdiği ödeme makbuzudur. İnternet veya mobil bankacılıkta işlem geçmişinden “Dekont” seçeneğiyle PDF olarak indirebilirsiniz. Yalnızca ücretli atölye için gereklidir.</p></details>
-    <details><summary>Hangi belgeyi yüklemeliyim?</summary><p>Öğrenciler e-Devlet'ten <strong>barkodlu Öğrenci Belgesi</strong>, mezunlar <strong>Mezun Belgesi</strong> almalıdır. Belgede bölümünüz ve sınıfınız görünmelidir. Atölye için bu belgeyi dekontla birlikte tek PDF olarak yükleyin.</p></details>
-    <details><summary>İki PDF'i nasıl birleştiririm?</summary><p>Ücretsiz çevrimiçi “PDF birleştirme” araçlarını veya telefonunuzdaki tarayıcı uygulamalarını kullanabilirsiniz. Dosya en fazla 4 MB olmalıdır.</p></details>
-    <details><summary>Hem panele hem atölyeye katılabilir miyim?</summary><p>Evet. Atölye kaydı yaptıranlar panele de katılabilir. Kayıt türleriyle ilgili ayrıntılar KSYS'de yer alacaktır.</p></details>
-    <details><summary>Katılım belgesi verilecek mi?</summary><p>Evet. Etkinlik günü katılımınız işaretlendikten sonra katılım belgenizi KSYS'den indirebilirsiniz.</p></details>
-    <details><summary>Konuşma hangi dilde olacak?</summary><p>Ayrıntılar program duyurusuyla birlikte paylaşılacak.</p></details>
+    <details class="reveal"><summary>Zirveye kimler katılabilir?</summary><p>Psikoloji ve PDR bölümlerinin 3. ve 4. sınıf öğrencileri ile bu bölümlerin mezunları katılabilir.</p></details>
+    <details class="reveal"><summary>Katılım ücretli mi?</summary><p>Seminer ve panel <strong>ücretsizdir</strong>, KSYS'ye kayıt olmanız yeterlidir. Atölye ise <strong>ücretlidir</strong>, ücret yakında duyurulacak.</p></details>
+    <details class="reveal"><summary>Dekont nedir, nasıl alırım?</summary><p>Dekont, banka havalesi veya EFT yaptığınızda bankanın verdiği ödeme makbuzudur. İnternet veya mobil bankacılıkta işlem geçmişinden “Dekont” seçeneğiyle PDF olarak indirebilirsiniz. Yalnızca ücretli atölye için gereklidir.</p></details>
+    <details class="reveal"><summary>Hangi belgeyi yüklemeliyim?</summary><p>Öğrenciler e-Devlet'ten <strong>barkodlu Öğrenci Belgesi</strong>, mezunlar <strong>Mezun Belgesi</strong> almalıdır. Belgede bölümünüz ve sınıfınız görünmelidir. Atölye için bu belgeyi dekontla birlikte tek PDF olarak yükleyin.</p></details>
+    <details class="reveal"><summary>İki PDF'i nasıl birleştiririm?</summary><p>Ücretsiz çevrimiçi “PDF birleştirme” araçlarını veya telefonunuzdaki tarayıcı uygulamalarını kullanabilirsiniz. Dosya en fazla 4 MB olmalıdır.</p></details>
+    <details class="reveal"><summary>Hem panele hem atölyeye katılabilir miyim?</summary><p>Evet. Atölye kaydı yaptıranlar panele de katılabilir. Kayıt türleriyle ilgili ayrıntılar KSYS'de yer alacaktır.</p></details>
+    <details class="reveal"><summary>Katılım belgesi verilecek mi?</summary><p>Evet. Etkinlik günü katılımınız işaretlendikten sonra katılım belgenizi KSYS'den indirebilirsiniz.</p></details>
+    <details class="reveal"><summary>Konuşma hangi dilde olacak?</summary><p>Ayrıntılar program duyurusuyla birlikte paylaşılacak.</p></details>
   </div>
 </section>
 
 <footer class="footer">
-  <div class="container">
-    <p class="logo">TRAUM<span>Zirve 2026</span></p>
-    <p>📅 28 Aralık 2026 · 📍 NEÜ Ahmet Keleşoğlu Kütüphanesi, Konya</p>
-    <p class="small">© 2026 TRAUM Uluslararası Psikolojik Dayanıklılık Zirvesi</p>
+  <div class="container foot-grid">
+    <div>
+      <p class="logo">TRAUM<span>Zirve 2026</span></p>
+      <p>Uluslararası Psikolojik Dayanıklılık Zirvesi</p>
+      <p class="small">📅 28 Aralık 2026<br>📍 NEÜ Ahmet Keleşoğlu Kütüphanesi, Konya</p>
+    </div>
+    <div>
+      <h4>Hızlı erişim</h4>
+      <a href="#konusmaci">Konuşmacı</a><a href="#katilim">Katılım şartları</a><a href="#kayit">Adım adım kayıt</a><a href="#ulasim">Ulaşım</a><a href="#sss">SSS</a>
+    </div>
+    <div>
+      <h4>Paylaş</h4>
+      <p class="small">Arkadaşlarınızı da davet edin.</p>
+      <a href="#kayit" class="btn btn-sm">Kayıt Ol</a>
+    </div>
   </div>
+  <p class="copy">© 2026 TRAUM Uluslararası Psikolojik Dayanıklılık Zirvesi</p>
 </footer>
+
+<div class="mobile-cta" id="mobileCta">
+  <div><b>28 Aralık · Konya</b><small>Panel ücretsiz</small></div>
+  <a href="#kayit" class="btn btn-sm">Kayıt Ol</a>
+</div>
+<button class="to-top" id="toTop" aria-label="Yukarı çık">↑</button>
 
 <script src="script.js"></script>
 </body>
