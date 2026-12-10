@@ -193,3 +193,16 @@ details p{margin-top:10px;color:var(--muted)}
 }
 @media (max-width:480px){.quick{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+/* Etkinlikler */
+.sub{color:var(--primary);font-size:1.25rem;margin:44px 0 0}
+.cards.tight{margin-top:18px}
+.events.three{grid-template-columns:repeat(3,1fr);margin-top:18px}
+.event{display:flex;flex-direction:column}
+.event .btn{margin-top:auto;align-self:flex-start}
+.event .checks{margin-bottom:20px}
+.who{font-weight:600;color:var(--primary-2)!important;margin-bottom:8px}
+.timeline .hl2::before{background:#fff7ea;border-color:var(--accent)}
+@media (max-width:980px){.events.three{grid-template-columns:1fr}}
+.event .tag{align-self:flex-start}
+.alt .card{background:#fff}

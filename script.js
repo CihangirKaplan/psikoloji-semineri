@@ -24,6 +24,10 @@ document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
   document.querySelectorAll('.steps').forEach(s => s.hidden = s.dataset.panel !== t.dataset.tab);
 });
 
+// Etkinlik kartlarındaki düğmeler doğru sekmeyi açar
+document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () =>
+  document.querySelector('.tab[data-tab="' + b.dataset.goto + '"]').click()));
+
 // KSYS kayıt linki: link belli olunca aşağıya yazın, düğme otomatik aktifleşir
 const KSYS_URL = '';
 const ksys = document.getElementById('ksysLink');
