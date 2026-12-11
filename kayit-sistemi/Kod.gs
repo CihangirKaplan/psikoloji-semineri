@@ -149,9 +149,6 @@ function formGonderildi(e) {
       }
       const kod = kodUret('S');
       sh.getRange(row, kol['Kayıt Kodu'], 1, 2).setValues([[kod, DURUM.BEKLIYOR]]);
-      mailGonder(eposta, 'Seminer başvurunuz alındı · ' + kod,
-        '<p>Merhaba ' + esc(kisi.ad) + ',</p><p>Seminer ve panel başvurunuz alındı. Başvuru kodunuz: <b>' + kod + '</b></p>' +
-        '<p>Belgeniz ekibimiz tarafından kontrol edildikten sonra kaydınız kesinleşecek ve size QR kodlu bilet gönderilecektir.</p>');
       seminerKontenjaniniGuncelle();
     }
 
@@ -164,9 +161,6 @@ function formGonderildi(e) {
       }
       const kod = kodUret('A');
       sh.getRange(row, kol['Kayıt Kodu'], 1, 2).setValues([[kod, DURUM.BEKLIYOR]]);
-      mailGonder(eposta, 'Atölye başvurunuz alındı · ' + kod,
-        '<p>Merhaba ' + esc(kisi.ad) + ',</p><p><b>' + esc(kisi.atolye) + '</b> başvurunuz alındı. Başvuru kodunuz: <b>' + kod + '</b></p>' +
-        '<p>Dekontunuz ve belgeniz organizasyon ekibimiz tarafından kontrol edildikten sonra kaydınız kesinleşecek ve size QR kodlu onay e-postası gönderilecektir.</p>');
       atolyeKontenjanlariniGuncelle();
     }
   } finally {
@@ -194,6 +188,13 @@ function tabloDuzenlendi(e) {
   const kisi = { ad: al('Ad Soyad'), atolye: etkinlik };
   const kod = al('Kayıt Kodu');
 
+  // Gmail günlük e-posta sınırı (normal hesapta 100): hak bittiyse işlemi geri al
+  if ((yeni === DURUM.ONAY || yeni === DURUM.RED) && MailApp.getRemainingDailyQuota() < 1) {
+    e.range.setValue(DURUM.BEKLIYOR);
+    e.source.toast('Bugünkü e-posta hakkı doldu. Bu kişiyi yarın tekrar onaylayın/reddedin.', '⚠️ Günlük sınır', 10);
+    return;
+  }
+
   if (yeni === DURUM.ONAY) {
     mailGonder(eposta, sayfa + ' kaydınız onaylandı · ' + kod, biletHtml(kisi, kod, etkinlik));
     sh.getRange(row, kol['E-posta Gönderildi']).setValue(new Date());
@@ -205,6 +206,9 @@ function tabloDuzenlendi(e) {
     sh.getRange(row, kol['E-posta Gönderildi']).setValue(new Date());
   }
   if (sayfa === 'Seminer') seminerKontenjaniniGuncelle(); else atolyeKontenjanlariniGuncelle();
+  if (yeni === DURUM.ONAY || yeni === DURUM.RED) {
+    e.source.toast('E-posta gönderildi. Bugün kalan e-posta hakkı: ' + MailApp.getRemainingDailyQuota(), '✅ ' + kod, 5);
+  }
 }
 
 /* ------------------------------------------------------------------ */

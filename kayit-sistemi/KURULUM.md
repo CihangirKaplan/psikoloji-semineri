@@ -8,17 +8,21 @@ Toplam süre: yaklaşık 15 dakika. Bir kez yapılır.
 | Ücret | Ücretsiz | Ücretli (IBAN'a havale) |
 | Kontenjan | 400 (bekleyen + onaylı) · dolunca form **otomatik kapanır**, red olursa yeniden açılır | Her atölye ayrı · dolan atölye **listeden otomatik kalkar** |
 | Yüklenen belge | e-Devlet öğrenci/mezun belgesi | Dekont + e-Devlet belgesi |
-| Kayıt sonrası | "Başvurunuz alındı" e-postası | "Başvurunuz alındı" e-postası |
+| Kayıt sonrası | Ekranda "Başvurunuz alındı" mesajı (e-posta gönderilmez, kota korunur) | Aynı |
 | Onay | Ekip belgeyi kontrol edip **Onaylandı** seçince **QR bilet** gider | Ekip ödeme ve belgeyi kontrol edip **Onaylandı** seçince **QR bilet** gider |
 | Red | **Reddedildi** seçilince sebebiyle e-posta gider, yeri boşalır | Aynı |
 | Mükerrer kayıt | Aynı e-postayla ikinci kayıt engellenir | Aynı atölyeye ikinci başvuru engellenir |
 
 Bütün kayıtlar tek bir Google E-Tablosunda toplanır (**Seminer** ve **Atölye** sayfaları). **Dosya → İndir → Excel** ile Excel'e aktarılır.
 
-## ⚠️ Hangi Google hesabıyla kurulmalı?
-E-postalar bu hesaptan gönderilir. **Normal Gmail hesapları günde yalnızca 100 e-posta** gönderebilir; 400 kişilik seminer için bu yetmez.
-- **Önerilen:** Üniversitenin Google Workspace hesabı (`@erbakan.edu.tr` Google hesabıysa) → günde 1.500 e-posta.
-- Gmail kullanmak zorundaysanız: kotayı aşan günlerde e-postalar ertesi gün gönderilmez, elle gönderilmesi gerekir. `kalanMailKotasi` fonksiyonuyla kalan kotayı görebilirsiniz.
+## Hesap
+Kurulum **traumzirve@gmail.com** hesabıyla yapılır.
+
+## ⚠️ Günlük e-posta sınırı
+Normal Gmail hesabı günde **en fazla 100 e-posta** gönderebilir. Bu yüzden yalnızca **onay (QR bilet)** ve **red** e-postaları gönderilir.
+- Her onay/red sonrası tablonun sağ altında **"Bugün kalan e-posta hakkı: N"** yazar.
+- Hak biterse sistem durumu otomatik olarak **Onay Bekliyor**'a geri alır ve uyarı gösterir; o kişileri ertesi gün onaylayın.
+- Pratik kural: **günde en fazla ~90 kişi onaylayın.** 400 kişi ≈ 5 gün.
 
 ## Adımlar
 1. Kurulumu yapacak hesapla **https://script.google.com** → **Yeni proje**.
