@@ -32,9 +32,11 @@ document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click'
   (document.querySelector('.tab[data-tab="' + b.dataset.goto + '"]') || {click(){}}).click()));
 
 // Kayıt formu linkleri: Google Form linkleri belli olunca aşağıya yazın, düğmeler otomatik aktifleşir
-const SEMINER_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSelElWAYlnjNfW13BwNC6whwfaDOUQo2J_0ZW5kljDLw5ZPMg/viewform';
-const ATOLYE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSchE38EpE0R2XfiPRafhM8eKwNq5uFORYQ7iYop8n5yhWEAKA/viewform';
-[['seminerLink', SEMINER_FORM_URL, '🎤 Seminer Kayıt Formu ↗'], ['atolyeLink', ATOLYE_FORM_URL, '🛠️ Atölye Kayıt Formu ↗']].forEach(([id, url, text]) => {
+// Yeni kurulumdan ("linkleriGoster") çıkan 3 viewform linkini buraya yazın
+const SEMINER_FORM_URL = '';
+const RASHID_FORM_URL = '';
+const ATOLYE_FORM_URL = '';
+[['seminerLink', SEMINER_FORM_URL, '🎤 Seminer Kayıt Formu ↗'], ['rashidLink', RASHID_FORM_URL, '🛠️ Rashid Atölyesi Formu ↗'], ['atolyeLink', ATOLYE_FORM_URL, '🧩 Atölye Kayıt Formu ↗']].forEach(([id, url, text]) => {
   const a = $(id);
   if (/^https:\/\//.test(url)) {
     a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = text; a.removeAttribute('aria-disabled');
