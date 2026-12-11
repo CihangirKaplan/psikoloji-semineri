@@ -3,26 +3,17 @@
 Toplam süre: yaklaşık 15 dakika. Bir kez yapılır.
 
 ## Ne kuruluyor?
-3 ayrı form, 1 tablo (sekmeler: **Seminer**, **Rashid Atölyesi**, **Atölyeler**).
+| | Seminer ve Panel | Atölyeler |
+|---|---|---|
+| Ücret | Ücretsiz | Ücretli (IBAN'a havale) |
+| Kontenjan | 400 (bekleyen + onaylı) · dolunca form **otomatik kapanır**, red olursa yeniden açılır | Her atölye ayrı · dolan atölye **listeden otomatik kalkar** |
+| Yüklenen belge | e-Devlet öğrenci/mezun belgesi | Dekont + e-Devlet belgesi |
+| Kayıt sonrası | Ekranda "Başvurunuz alındı" mesajı (e-posta gönderilmez, kota korunur) | Aynı |
+| Onay | Ekip belgeyi kontrol edip **Onaylandı** seçince **QR bilet** gider | Ekip ödeme ve belgeyi kontrol edip **Onaylandı** seçince **QR bilet** gider |
+| Red | **Reddedildi** seçilince sebebiyle e-posta gider, yeri boşalır | Aynı |
+| Mükerrer kayıt | Aynı e-postayla ikinci kayıt engellenir | Aynı atölyeye ikinci başvuru engellenir |
 
-| | Seminer ve Panel | Dr. Tayyab Rashid Atölyesi | 11 Atölye |
-|---|---|---|---|
-| Ücret | Ücretsiz | Ücretli | Ücretli |
-| Kontenjan | 400 · dolunca form kapanır | Tek kontenjan · dolunca form kapanır | Her atölye ayrı · dolan atölye listeden kalkar |
-| Seçim | – | – | Aynı saatte oldukları için **yalnızca 1 atölye** |
-| Kod | TRAUM-S-0001 | TRAUM-R-0001 | TRAUM-A-0001 |
-
-Akış: Rashid atölyesi → 10-15 dk mola → 11 atölye aynı anda başlar. Bir kişi Rashid atölyesine **ve** 11'den birine kaydolabilir.
-
-### Her formun yapısı (öğrenci / mezun dallanması)
-1. **Bölüm 1:** Ad soyad, telefon, **Katılımcı türü** (Öğrenciyim / Mezunum)
-2. **Bölüm 2 · Öğrenci bilgileri:** üniversite, bölüm, sınıf (3/4) + **Öğrenci belgesi yükleme** (elle eklenir)
-3. **Bölüm 3 · Mezun bilgileri:** üniversite, bölüm, kurum/unvan + **Mezun belgesi yükleme** (elle eklenir)
-4. **Bölüm 4:** (atölye seçimi) + ücretli formlarda **Dekont yükleme** (elle eklenir) + KVKK onayı
-
-Öğrenci yalnızca Bölüm 2'yi, mezun yalnızca Bölüm 3'ü görür. **Herkes mutlaka bir belge yükler**; "mezunum" diyen öğrenci mezun belgesi yükleyemeyeceği için ya formu gönderemez ya da kontrolde reddedilir.
-
-Diğer kurallar: onay/red e-postası, kontenjan ve mükerrer engeli her formda aynı çalışır (aynı e-postayla aynı forma ikinci başvuru → **Mükerrer**).
+Bütün kayıtlar tek bir Google E-Tablosunda toplanır (**Seminer** ve **Atölye** sayfaları). **Dosya → İndir → Excel** ile Excel'e aktarılır.
 
 ## Hesap
 Kurulum **traumzirve@gmail.com** hesabıyla yapılır.
@@ -34,26 +25,27 @@ Normal Gmail hesabı günde **en fazla 100 e-posta** gönderebilir. Bu yüzden y
 - Pratik kural: **günde en fazla ~90 kişi onaylayın.** 400 kişi ≈ 5 gün.
 
 ## Adımlar
-0. **Eski 2 formlu kurulumu yaptıysanız:** Apps Script'te kodun tamamını yeni `Kod.gs` ile değiştirin → 💾 → **`sifirla`** çalıştırın (yeni Drive izni ister). Eski formlar ve tablo çöp kutusuna gider.
-1. **https://script.google.com** → projeyi açın (yoksa **Yeni proje**), `Kod.gs`'nin **tamamını** yapıştırın.
-2. **AYARLAR**'ı doldurun: kontenjanlar, Rashid ücreti, 11 atölyenin adları (belli değilse "Atölye 1…11" kalsın), atölye ücreti, **IBAN**, hesap sahibi. 💾
-3. **`kurulum`** → **▶ Çalıştır** (izin ekranında Gelişmiş → projeye git → İzin ver).
-4. Yürütme günlüğünde **3 form linki + 3 düzenleme linki + tablo linki** çıkar. Kaydedin.
-5. Her formun **düzenleme** linkini açın ve **dosya yükleme** sorularını doğru bölüme ekleyin (Google bunu kodla eklemeye izin vermiyor). Ayar: PDF ve Görüntü · en fazla 1 dosya · 10 MB · **Zorunlu**.
-   | Bölüm | Soru başlığı | Hangi formlar |
-   |---|---|---|
-   | Öğrenci bilgileri | `e-Devlet öğrenci belgesi` | 3'ü |
-   | Mezun bilgileri | `e-Devlet mezun belgesi` | 3'ü |
-   | Ödeme ve onay | `Banka dekontu` | Rashid + Atölyeler |
-   - Soruyu eklemek için ilgili bölümün **son sorusuna** tıklayın, sonra **+**'ya basın; soru o bölümün içine eklenir.
-   - Ekledikten sonra Bölüm 1'deki "Katılımcı türü" sorusunda ⋮ → **Yanıta göre bölüme git** ayarının bozulmadığını kontrol edin.
-6. Her formu bir kez **öğrenci**, bir kez **mezun** seçerek deneyin → tabloya düştüğünü görün → Durum'u Onaylandı yapıp QR e-postasını görün → deneme satırlarını silin.
-7. 3 viewform linkini siteye eklemek için gönderin (`script.js` → `SEMINER_FORM_URL`, `RASHID_FORM_URL`, `ATOLYE_FORM_URL`).
-8. 11 atölyenin adları belli olunca: AYARLAR'da adları değiştirin **ve** Atölyeler formundaki "Atölye seçimi" seçeneklerini aynı adlarla güncelleyin (ilk kayıttan **önce** yapın).
+1. Kurulumu yapacak hesapla **https://script.google.com** → **Yeni proje**.
+2. Açılan editördeki her şeyi silin, `Kod.gs` dosyasının **tamamını** yapıştırın.
+3. En üstteki **AYARLAR** bölümünü doldurun: kontenjanlar, atölye adları, ücret, **IBAN**, hesap sahibi, iletişim e-postası. 💾 Kaydedin.
+4. Üstteki fonksiyon listesinden **`kurulum`** seçin → **▶ Çalıştır**.
+   - "Yetkilendirme gerekli" çıkar → hesabınızı seçin → **Gelişmiş → (güvenli olmayan) projeye git → İzin ver**. Bu uyarı, kodu kendiniz yazdığınız için çıkar; normaldir.
+5. Alttaki **Yürütme günlüğü**nde 4 link görünür: seminer formu, atölye formu, atölye formu düzenleme ve kayıt tablosu. Hepsini bir yere kaydedin.
+6. **İki forma da dosya yükleme sorusu ekleyin** (Google bunu kodla eklemeye izin vermiyor):
+   - **Seminer formu düzenleme** linkini açın → **+ Soru ekle** → türü **Dosya yükleme**.
+     - Başlık: `e-Devlet öğrenci veya mezun belgesi`
+     - Açıklama: `e-Devlet'ten alınmış, barkodlu, bölümünüzün ve sınıfınızın göründüğü belge.`
+   - **Atölye formu düzenleme** linkini açın → **+ Soru ekle** → türü **Dosya yükleme**.
+     - Başlık: `Dekont ve e-Devlet belgesi`
+     - Açıklama: `Banka dekontu ile e-Devlet barkodlu öğrenci veya mezun belgesi.`
+   - İkisinde de: Yalnızca belirli dosya türleri: **PDF** ve **Görüntü** · En fazla dosya: **2** · En büyük boyut: **10 MB** · **Zorunlu**: açık.
+   - Not: Dosya yükleme sorusu olan formlarda katılımcının Google hesabıyla giriş yapması gerekir. Dosyalar kurulumu yapan hesabın Drive'ında bir klasöre kaydedilir.
+7. İki formu da kendiniz bir kez doldurarak deneyin → e-postanın geldiğini ve tabloya düştüğünü görün → deneme satırlarını tablodan silin.
+8. Seminer ve atölye form linklerini web sitesine eklemesi için gönderin (`script.js` içindeki `SEMINER_FORM_URL` ve `ATOLYE_FORM_URL`).
 
 ## Ekip günlük olarak ne yapacak?
-1. Kayıt tablosunda **Seminer**, **Rashid Atölyesi** ve **Atölyeler** sayfalarını açın. `Onay Bekliyor` satırlar yeni başvurulardır. (**Veri → Filtre oluştur** ile yalnızca bekleyenleri gösterebilirsiniz.)
-2. Satırdaki dosya linkinden belgeyi açın. `Katılımcı türü` ile belge türünün uyuştuğunu (öğrenci → öğrenci belgesi, mezun → mezun belgesi), belgede **Psikoloji/PDR** ve **3-4. sınıf veya mezun** yazdığını, adın formdaki adla aynı olduğunu kontrol edin. Şüpheli belgede barkodu **turkiye.gov.tr/belge-dogrulama** adresinden doğrulayın.
+1. Kayıt tablosunda **Seminer** ve **Atölye** sayfalarını açın. `Onay Bekliyor` satırlar yeni başvurulardır. (**Veri → Filtre oluştur** ile yalnızca bekleyenleri gösterebilirsiniz.)
+2. Satırdaki dosya linkinden belgeyi açın. Belgede **Psikoloji/PDR** ve **3-4. sınıf veya mezun** yazdığını, adın formdaki adla aynı olduğunu kontrol edin. Şüpheli belgede barkodu **turkiye.gov.tr/belge-dogrulama** adresinden doğrulayın.
 3. **Atölyede ayrıca** banka hesabından paranın gerçekten geldiğini kontrol edin (dekonta tek başına güvenmeyin).
 4. Kontrol eden öğrenciler için: tabloyu ve formun dosya klasörünü onlarla paylaşın; iki kişi aynı satırı kontrol etmesin diye işi bölüşün (örn. bir kişi tek, bir kişi çift satırlar).
 5. **Durum** sütununu seçin:

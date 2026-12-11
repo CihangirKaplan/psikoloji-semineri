@@ -5,8 +5,7 @@
  *   1) script.google.com → Yeni proje → bu dosyanın tamamını yapıştırın
  *   2) Aşağıdaki AYARLAR bölümünü doldurun
  *   3) Üstten "kurulum" fonksiyonunu seçip ▶ Çalıştır'a basın, izinleri verin
- *   4) Üç formun ilgili bölümlerine dosya yükleme sorularını elle ekleyin (Google buna kodla izin vermiyor)
- *   Eski (2 formlu) kurulum varsa ÖNCE "sifirla" fonksiyonunu çalıştırın.
+ *   4) İki forma da dosya yükleme sorusunu elle ekleyin (Google buna kodla izin vermiyor)
  */
 
 // ===================== AYARLAR =====================
@@ -15,162 +14,115 @@ const AYARLAR = {
   TARIH: '28 Aralık 2026',
   YER: 'Necmettin Erbakan Üniversitesi Ahmet Keleşoğlu Kütüphanesi, Konya',
   SITE: 'https://cihangirkaplan.github.io/psikoloji-semineri/',
-  ILETISIM_EPOSTA: 'traumzirve@gmail.com',
+  ILETISIM_EPOSTA: 'traumzirve@gmail.com',            // Katılımcıların soru soracağı e-posta (boş bırakılabilir)
 
   SEMINER_KONTENJAN: 400,
 
-  RASHID_ATOLYE: { ad: 'Dr. Tayyab Rashid Atölyesi', kontenjan: 30, ucret: '___ TL' },
-
-  // Rashid atölyesinden sonra 10-15 dk mola, ardından bu 11 atölye AYNI ANDA başlar.
-  // Bu yüzden bir kişi bunlardan yalnızca BİRİNİ seçebilir. Hocalar belli olunca adları güncelleyin.
   ATOLYELER: [
-    { ad: 'Atölye 1', kontenjan: 30 }, { ad: 'Atölye 2', kontenjan: 30 }, { ad: 'Atölye 3', kontenjan: 30 },
-    { ad: 'Atölye 4', kontenjan: 30 }, { ad: 'Atölye 5', kontenjan: 30 }, { ad: 'Atölye 6', kontenjan: 30 },
-    { ad: 'Atölye 7', kontenjan: 30 }, { ad: 'Atölye 8', kontenjan: 30 }, { ad: 'Atölye 9', kontenjan: 30 },
-    { ad: 'Atölye 10', kontenjan: 30 }, { ad: 'Atölye 11', kontenjan: 30 },
+    { ad: 'Atölye 1 · Dr. Tayyab Rashid', kontenjan: 30 },
+    { ad: 'Atölye 2', kontenjan: 30 },
   ],
-  ATOLYE_UCRET: '___ TL',
-
+  ATOLYE_UCRET: '___ TL',          // Örn: '750 TL'
   IBAN: 'TR__ ____ ____ ____ ____ ____ __',
   HESAP_SAHIBI: '________________',
+  ODEME_ACIKLAMASI: 'Açıklamaya: Ad Soyad + seçtiğiniz atölye',
 };
 // ===================================================
 
 const DURUM = { BEKLIYOR: 'Onay Bekliyor', ONAY: 'Onaylandı', RED: 'Reddedildi', MUKERRER: 'Mükerrer' };
 const EK_SUTUNLAR = ['Kayıt Kodu', 'Durum', 'Not (red sebebi)', 'E-posta Gönderildi'];
-const SECIM = 'Atölye seçimi';
 const props = PropertiesService.getScriptProperties();
 
-// Üç form: sayfa adı = yanıt tablosundaki sekme adı
-const FORMLAR = {
-  SEMINER: { sayfa: 'Seminer', kod: 'S', ucretli: false, etkinlik: 'Seminer ve Panel' },
-  RASHID:  { sayfa: 'Rashid Atölyesi', kod: 'R', ucretli: true, etkinlik: 'Dr. Tayyab Rashid Atölyesi' },
-  ATOLYE:  { sayfa: 'Atölyeler', kod: 'A', ucretli: true, etkinlik: null },
-};
-const formBul = sayfa => Object.keys(FORMLAR).find(k => FORMLAR[k].sayfa === sayfa);
-
 /* ------------------------------------------------------------------ */
-/* 0) SIFIRLA: eski kurulumu (2 formlu sürüm) kaldırır                  */
-/*    Eski formlar ve tablo çöp kutusuna gider (30 gün geri alınabilir) */
-/* ------------------------------------------------------------------ */
-function sifirla() {
-  ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t));
-  ['SEMINER_FORM', 'ATOLYE_FORM', 'RASHID_FORM', 'TABLO'].forEach(k => {
-    const id = props.getProperty(k);
-    if (id) { try { DriveApp.getFileById(id).setTrashed(true); } catch (err) { Logger.log(k + ': ' + err); } }
-  });
-  props.deleteAllProperties();
-  Logger.log('Sıfırlandı. Şimdi "kurulum" fonksiyonunu çalıştırın.');
-}
-
-/* ------------------------------------------------------------------ */
-/* 1) KURULUM: 3 formu, tabloyu ve tetikleyicileri bir kez oluşturur   */
+/* 1) KURULUM: formları, tabloları ve tetikleyicileri bir kez oluşturur */
 /* ------------------------------------------------------------------ */
 function kurulum() {
-  if (props.getProperty('TABLO')) {
-    throw new Error('Kurulum zaten yapılmış. Linkler için "linkleriGoster", baştan kurmak için önce "sifirla" çalıştırın.');
+  if (props.getProperty('SEMINER_FORM')) {
+    throw new Error('Kurulum zaten yapılmış. Linkleri görmek için "linkleriGoster" fonksiyonunu çalıştırın.');
   }
-  const odeme = ucret => 'ÜCRET: ' + ucret + '\nIBAN: ' + AYARLAR.IBAN + '\nAlıcı: ' + AYARLAR.HESAP_SAHIBI +
-    '\nAçıklamaya: Ad Soyad + atölye adı\n\nÖdemeyi yaptıktan sonra formu doldurun ve dekontu yükleyin.';
-  const ortakAciklama = AYARLAR.TARIH + ' · ' + AYARLAR.YER + '\n\n' +
-    'Katılım Psikoloji ve PDR bölümlerinin 3. ve 4. sınıf öğrencileri ile mezunlarına açıktır.\n' +
-    'Öğrenciler e-Devlet barkodlu ÖĞRENCİ BELGESİ, mezunlar e-Devlet barkodlu MEZUN BELGESİ yükler. ' +
-    'Belgeler tek tek kontrol edilir; uygun olmayan başvurular reddedilir.\n\n';
 
-  const sf = formOlustur('TRAUM Zirve 2026 · Seminer ve Panel Kaydı (Ücretsiz)',
-    ortakAciklama + 'Seminer ücretsizdir. Kontenjan: ' + AYARLAR.SEMINER_KONTENJAN + ' kişi.', null, false);
+  // --- Seminer formu (ücretsiz) ---
+  const sf = FormApp.create('TRAUM Zirve 2026 · Seminer ve Panel Kaydı (Ücretsiz)');
+  sf.setDescription(
+    AYARLAR.TARIH + ' · ' + AYARLAR.YER + '\n\n' +
+    'Seminer ve panel ücretsizdir. Kontenjan: ' + AYARLAR.SEMINER_KONTENJAN + ' kişi.\n' +
+    'Katılım yalnızca Psikoloji ve PDR bölümlerinin 3. ve 4. sınıf öğrencileri ile mezunlarına açıktır.\n\n' +
+    'Lütfen e-Devlet barkodlu öğrenci veya mezun belgenizi yükleyin. Belgeniz kontrol edildikten sonra ' +
+    'kaydınız kesinleşir ve size QR kodlu bilet e-postası gönderilir.');
+  ortakSorular(sf);
+  kvkk(sf);
+  sf.setConfirmationMessage('Başvurunuz alındı! Belgeniz kontrol edildikten sonra QR biletiniz e-postanıza gönderilecek.');
 
-  const rf = formOlustur('TRAUM Zirve 2026 · Dr. Tayyab Rashid Atölyesi Kaydı (Ücretli)',
-    ortakAciklama + 'Kontenjan: ' + AYARLAR.RASHID_ATOLYE.kontenjan + ' kişi.\n\n' + odeme(AYARLAR.RASHID_ATOLYE.ucret), null, true);
+  // --- Atölye formu (ücretli) ---
+  const af = FormApp.create('TRAUM Zirve 2026 · Atölye Kaydı (Ücretli)');
+  af.setDescription(
+    AYARLAR.TARIH + ' · ' + AYARLAR.YER + '\n\n' +
+    'Atölyeler ücretlidir ve seminerden bağımsızdır. Ücret: ' + AYARLAR.ATOLYE_UCRET + '\n\n' +
+    'ÖDEME BİLGİLERİ\nIBAN: ' + AYARLAR.IBAN + '\nAlıcı: ' + AYARLAR.HESAP_SAHIBI + '\n' + AYARLAR.ODEME_ACIKLAMASI + '\n\n' +
+    'Ödemeyi yaptıktan sonra bu formu doldurun. Banka dekontunuzu ve e-Devlet barkodlu öğrenci/mezun belgenizi yükleyin. ' +
+    'Kaydınız, ödeme ve belge kontrolünden sonra kesinleşir ve size QR kodlu onay e-postası gönderilir.');
+  ortakSorular(af);
+  af.addMultipleChoiceItem().setTitle('Atölye seçimi')
+    .setChoiceValues(AYARLAR.ATOLYELER.map(a => a.ad)).setRequired(true);
+  kvkk(af);
+  af.setConfirmationMessage('Başvurunuz alındı! Dekontunuz ve belgeniz kontrol edildikten sonra size e-posta ile dönüş yapılacak.');
 
-  const af = formOlustur('TRAUM Zirve 2026 · Atölye Kaydı (Ücretli)',
-    ortakAciklama + 'Bu 11 atölye Dr. Rashid atölyesinden sonra AYNI SAATTE başlar; yalnızca BİR atölye seçebilirsiniz. ' +
-    'Dolan atölyeler listeden otomatik kalkar.\n\n' + odeme(AYARLAR.ATOLYE_UCRET), AYARLAR.ATOLYELER.map(a => a.ad), true);
-
+  // --- Yanıt tabloları ---
   const ss = SpreadsheetApp.create('TRAUM Zirve 2026 · Kayıtlar');
-  [sf, rf, af].forEach(f => f.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId()));
+  sf.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId());
+  af.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId());
   SpreadsheetApp.flush();
-  Utilities.sleep(4000);
-  props.setProperties({ SEMINER_FORM: sf.getId(), RASHID_FORM: rf.getId(), ATOLYE_FORM: af.getId(), TABLO: ss.getId() });
+  Utilities.sleep(3000);
 
+  props.setProperties({
+    SEMINER_FORM: sf.getId(), ATOLYE_FORM: af.getId(), TABLO: ss.getId(),
+  });
+
+  // Yanıt sayfalarını adlandır
   ss.getSheets().forEach(sh => {
     const url = sh.getFormUrl && sh.getFormUrl();
     if (!url) return;
-    if (url.indexOf(sf.getId()) > -1) sh.setName(FORMLAR.SEMINER.sayfa);
-    if (url.indexOf(rf.getId()) > -1) sh.setName(FORMLAR.RASHID.sayfa);
-    if (url.indexOf(af.getId()) > -1) sh.setName(FORMLAR.ATOLYE.sayfa);
+    if (url.indexOf(sf.getId()) > -1) sh.setName('Seminer');
+    if (url.indexOf(af.getId()) > -1) sh.setName('Atölye');
   });
   const bos = ss.getSheetByName('Sayfa1') || ss.getSheetByName('Sheet1');
   if (bos && ss.getSheets().length > 1) ss.deleteSheet(bos);
 
+  // Tetikleyiciler
   ScriptApp.newTrigger('formGonderildi').forSpreadsheet(ss).onFormSubmit().create();
   ScriptApp.newTrigger('tabloDuzenlendi').forSpreadsheet(ss).onEdit().create();
 
   linkleriGoster();
-  Logger.log('ŞİMDİ: Her formda dosya yükleme sorularını elle ekleyin (KURULUM.md, adım 6).');
+  Logger.log('ŞİMDİ: İki formu da açıp "Dosya yükleme" sorusunu ekleyin (KURULUM.md, adım 6).');
 }
 
-/**
- * Form yapısı (dallanmalı):
- *   Bölüm 1  Kişisel bilgiler + "Katılımcı türü"  ──► Öğrenci ise Bölüm 2, Mezun ise Bölüm 3
- *   Bölüm 2  Öğrenci bilgileri  (+ elle: Öğrenci belgesi yükleme)  ──► Bölüm 4
- *   Bölüm 3  Mezun bilgileri    (+ elle: Mezun belgesi yükleme)    ──► Bölüm 4
- *   Bölüm 4  (Atölye seçimi) + (elle: Dekont yükleme) + KVKK onayı
- */
-function formOlustur(baslik, aciklama, secenekler, ucretli) {
-  const f = FormApp.create(baslik);
-  f.setDescription(aciklama);
+function ortakSorular(f) {
   f.setCollectEmail(true);
   f.setLimitOneResponsePerUser(false);
-
   f.addTextItem().setTitle('Ad Soyad').setRequired(true);
   f.addTextItem().setTitle('Telefon').setHelpText('05XX XXX XX XX').setRequired(true)
     .setValidation(FormApp.createTextValidation().requireTextMatchesPattern('^[0-9 +()-]{10,20}$')
       .setHelpText('Lütfen geçerli bir telefon numarası girin.').build());
-  const tur = f.addMultipleChoiceItem().setTitle('Katılımcı türü').setRequired(true)
-    .setHelpText('Öğrenciyseniz öğrenci belgesi, mezunsanız mezun belgesi istenecek. Yanlış seçim yapılan başvurular reddedilir.');
-
-  const ogr = f.addPageBreakItem().setTitle('Öğrenci bilgileri')
-    .setHelpText('e-Devlet → "Öğrenci Belgesi Sorgulama" üzerinden barkodlu belgenizi indirip bu bölüme yükleyin.');
   f.addTextItem().setTitle('Üniversite').setRequired(true);
   f.addMultipleChoiceItem().setTitle('Bölüm')
     .setChoiceValues(['Psikoloji', 'Psikolojik Danışmanlık ve Rehberlik (PDR)']).setRequired(true);
-  f.addMultipleChoiceItem().setTitle('Sınıf').setChoiceValues(['3. sınıf', '4. sınıf']).setRequired(true);
-
-  const mez = f.addPageBreakItem().setTitle('Mezun bilgileri')
-    .setHelpText('e-Devlet → "Mezun Belgesi Sorgulama" üzerinden barkodlu belgenizi indirip bu bölüme yükleyin. ' +
-      'Mezun belgesi olmayan başvurular kabul edilmez.');
-  f.addTextItem().setTitle('Mezun olunan üniversite').setRequired(true);
-  f.addMultipleChoiceItem().setTitle('Mezun olunan bölüm')
-    .setChoiceValues(['Psikoloji', 'Psikolojik Danışmanlık ve Rehberlik (PDR)']).setRequired(true);
-  f.addTextItem().setTitle('Çalıştığınız kurum ve unvanınız').setHelpText('Örn: X Hastanesi, Psikolog (çalışmıyorsanız "-")').setRequired(true);
-
-  const son = f.addPageBreakItem().setTitle(ucretli ? 'Ödeme ve onay' : 'Onay');
-  if (secenekler) f.addMultipleChoiceItem().setTitle(SECIM).setChoiceValues(secenekler).setRequired(true);
-  kvkk(f);
-
-  tur.setChoices([
-    tur.createChoice('Öğrenciyim (Psikoloji / PDR 3. veya 4. sınıf)', ogr),
-    tur.createChoice('Mezunum (Psikoloji / PDR mezunu, psikolog, PDR uzmanı vb.)', mez),
-  ]);
-  mez.setGoToPage(son); // Öğrenci bölümü bitince mezun bölümünü atla
-
-  f.setConfirmationMessage('Başvurunuz alındı! Belgeleriniz kontrol edildikten sonra sonucu e-postanıza göndereceğiz.');
-  return f;
+  f.addMultipleChoiceItem().setTitle('Sınıf / Mezuniyet durumu')
+    .setChoiceValues(['3. sınıf', '4. sınıf', 'Mezun']).setRequired(true);
 }
 
 function kvkk(f) {
   f.addCheckboxItem().setTitle('Onay')
-    .setChoiceValues(['Bilgilerimin ve belgelerimin doğru olduğunu, kişisel verilerimin yalnızca bu etkinliğin kayıt ve organizasyonu amacıyla işlenmesini kabul ediyorum (KVKK).'])
+    .setChoiceValues(['Kişisel verilerimin yalnızca bu etkinliğin kayıt ve organizasyonu amacıyla işlenmesini kabul ediyorum (KVKK).'])
     .setRequired(true);
 }
 
 function linkleriGoster() {
-  [['SEMİNER', 'SEMINER_FORM'], ['RASHID ATÖLYESİ', 'RASHID_FORM'], ['ATÖLYELER', 'ATOLYE_FORM']].forEach(([ad, k]) => {
-    const f = FormApp.openById(props.getProperty(k));
-    Logger.log(ad + ' FORMU (siteye bu link): ' + f.getPublishedUrl());
-    Logger.log(ad + ' düzenleme: ' + f.getEditUrl());
-  });
+  const sf = FormApp.openById(props.getProperty('SEMINER_FORM'));
+  const af = FormApp.openById(props.getProperty('ATOLYE_FORM'));
+  Logger.log('SEMİNER FORMU (siteye bu link): ' + sf.getPublishedUrl());
+  Logger.log('ATÖLYE FORMU  (siteye bu link): ' + af.getPublishedUrl());
+  Logger.log('Seminer formu düzenleme: ' + sf.getEditUrl());
+  Logger.log('Atölye formu düzenleme: ' + af.getEditUrl());
   Logger.log('KAYIT TABLOSU: ' + SpreadsheetApp.openById(props.getProperty('TABLO')).getUrl());
 }
 
@@ -187,19 +139,30 @@ function formGonderildi(e) {
     const row = e.range.getRow();
     const v = n => String((e.namedValues[n] || [''])[0]).trim();
     const eposta = (v('E-posta Adresi') || v('Email Address') || v('E-posta')).toLowerCase();
+    const kisi = { ad: v('Ad Soyad'), eposta: eposta, atolye: v('Atölye seçimi') };
 
-    const k = formBul(ad);
-    if (!k) return;
-    const secim = v(SECIM);
-    if (mukerrerMi(sh, kol, row, eposta)) {
-      sh.getRange(row, kol['Durum']).setValue(DURUM.MUKERRER);
-      mailGonder(eposta, 'Zaten başvurdunuz',
-        '<p>Bu e-posta adresiyle <b>' + esc(FORMLAR[k].etkinlik || 'atölyeler') + '</b> için daha önce başvuru yapılmış. İlk başvurunuz değerlendirilecektir.</p>' +
-        (k === 'ATOLYE' ? '<p>Atölyeler aynı saatte olduğu için yalnızca bir atölyeye kaydolabilirsiniz.</p>' : ''));
-      return;
+    if (ad === 'Seminer') {
+      if (mukerrerMi(sh, kol, row, eposta)) {
+        sh.getRange(row, kol['Durum']).setValue(DURUM.MUKERRER);
+        mailGonder(eposta, 'Zaten başvurdunuz', '<p>Bu e-posta adresiyle daha önce seminer başvurusu yapılmış. İlk başvurunuz geçerlidir.</p>');
+        return;
+      }
+      const kod = kodUret('S');
+      sh.getRange(row, kol['Kayıt Kodu'], 1, 2).setValues([[kod, DURUM.BEKLIYOR]]);
+      seminerKontenjaniniGuncelle();
     }
-    sh.getRange(row, kol['Kayıt Kodu'], 1, 2).setValues([[kodUret(FORMLAR[k].kod), DURUM.BEKLIYOR]]);
-    kontenjanGuncelle(k);
+
+    if (ad === 'Atölye') {
+      if (mukerrerMi(sh, kol, row, eposta, kisi.atolye)) {
+        sh.getRange(row, kol['Durum']).setValue(DURUM.MUKERRER);
+        mailGonder(eposta, 'Bu atölyeye zaten başvurdunuz',
+          '<p><b>' + kisi.atolye + '</b> için bu e-posta adresiyle daha önce başvuru yapılmış. İlk başvurunuz değerlendirilecektir.</p>');
+        return;
+      }
+      const kod = kodUret('A');
+      sh.getRange(row, kol['Kayıt Kodu'], 1, 2).setValues([[kod, DURUM.BEKLIYOR]]);
+      atolyeKontenjanlariniGuncelle();
+    }
   } finally {
     lock.releaseLock();
   }
@@ -211,8 +174,7 @@ function formGonderildi(e) {
 function tabloDuzenlendi(e) {
   const sh = e.range.getSheet();
   const sayfa = sh.getName();
-  const k = formBul(sayfa);
-  if (!k || e.range.getRow() < 2) return;
+  if ((sayfa !== 'Atölye' && sayfa !== 'Seminer') || e.range.getRow() < 2) return;
   const kol = sutunlariHazirla(sh);
   if (e.range.getColumn() !== kol['Durum'] || e.range.getNumRows() !== 1) return;
 
@@ -222,7 +184,7 @@ function tabloDuzenlendi(e) {
   const satir = sh.getRange(row, 1, 1, sh.getLastColumn()).getValues()[0];
   const al = n => { const i = basliklar.indexOf(n); return i < 0 ? '' : String(satir[i]).trim(); };
   const eposta = (al('E-posta Adresi') || al('Email Address') || al('E-posta')).toLowerCase();
-  const etkinlik = FORMLAR[k].etkinlik || al(SECIM);
+  const etkinlik = sayfa === 'Seminer' ? 'Seminer ve Panel' : al('Atölye seçimi');
   const kisi = { ad: al('Ad Soyad'), atolye: etkinlik };
   const kod = al('Kayıt Kodu');
 
@@ -234,16 +196,16 @@ function tabloDuzenlendi(e) {
   }
 
   if (yeni === DURUM.ONAY) {
-    mailGonder(eposta, etkinlik + ' kaydınız onaylandı · ' + kod, biletHtml(kisi, kod, etkinlik));
+    mailGonder(eposta, sayfa + ' kaydınız onaylandı · ' + kod, biletHtml(kisi, kod, etkinlik));
     sh.getRange(row, kol['E-posta Gönderildi']).setValue(new Date());
   } else if (yeni === DURUM.RED) {
-    const not = al('Not (red sebebi)') || (FORMLAR[k].ucretli ? 'Ödeme veya belge kontrolünde bir sorun tespit edildi.' : 'Belge kontrolünde bir sorun tespit edildi.');
-    mailGonder(eposta, etkinlik + ' başvurunuz hakkında · ' + kod,
+    const not = al('Not (red sebebi)') || (sayfa === 'Seminer' ? 'Belge kontrolünde bir sorun tespit edildi.' : 'Ödeme veya belge kontrolünde bir sorun tespit edildi.');
+    mailGonder(eposta, sayfa + ' başvurunuz hakkında · ' + kod,
       '<p>Merhaba ' + esc(kisi.ad) + ',</p><p><b>' + esc(kisi.atolye) + '</b> başvurunuz onaylanamadı.</p>' +
       '<p><b>Sebep:</b> ' + esc(not) + '</p><p>Eksikliği giderip formu yeniden doldurabilirsiniz.</p>');
     sh.getRange(row, kol['E-posta Gönderildi']).setValue(new Date());
   }
-  kontenjanGuncelle(k);
+  if (sayfa === 'Seminer') seminerKontenjaniniGuncelle(); else atolyeKontenjanlariniGuncelle();
   if (yeni === DURUM.ONAY || yeni === DURUM.RED) {
     e.source.toast('E-posta gönderildi. Bugün kalan e-posta hakkı: ' + MailApp.getRemainingDailyQuota(), '✅ ' + kod, 5);
   }
@@ -273,39 +235,50 @@ function satirlar(sh) {
   return n < 2 ? [] : sh.getRange(2, 1, n - 1, sh.getLastColumn()).getValues();
 }
 
-function mukerrerMi(sh, kol, row, eposta) {
+function mukerrerMi(sh, kol, row, eposta, atolye) {
   const bas = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
   const iE = ['E-posta Adresi', 'Email Address', 'E-posta'].map(n => bas.indexOf(n)).find(i => i >= 0);
+  const iA = bas.indexOf('Atölye seçimi');
   return satirlar(sh).some((r, i) => i + 2 !== row &&
     String(r[iE]).trim().toLowerCase() === eposta &&
+    (!atolye || String(r[iA]) === atolye) &&
     [DURUM.RED, DURUM.MUKERRER].indexOf(String(r[kol['Durum'] - 1])) < 0);
 }
 
 function gecerliSayisi(sh, kol, atolye) {
   const bas = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
-  const iA = bas.indexOf(SECIM);
+  const iA = bas.indexOf('Atölye seçimi');
   return satirlar(sh).filter(r =>
     [DURUM.RED, DURUM.MUKERRER].indexOf(String(r[kol['Durum'] - 1])) < 0 &&
     (!atolye || String(r[iA]) === atolye)).length;
 }
 
-function kontenjanGuncelle(k) {
-  const sh = SpreadsheetApp.openById(props.getProperty('TABLO')).getSheetByName(FORMLAR[k].sayfa);
+function seminerKontenjaniniGuncelle() {
+  const sh = SpreadsheetApp.openById(props.getProperty('TABLO')).getSheetByName('Seminer');
   const kol = sutunlariHazirla(sh);
-  const f = FormApp.openById(props.getProperty(k + '_FORM'));
+  const f = FormApp.openById(props.getProperty('SEMINER_FORM'));
   // Bekleyen + onaylanan başvurular kontenjandan düşer; reddedilenlerin yeri boşalır
-  if (k === 'ATOLYE') {
-    const soru = f.getItems(FormApp.ItemType.MULTIPLE_CHOICE).find(it => it.getTitle() === SECIM).asMultipleChoiceItem();
-    const acik = AYARLAR.ATOLYELER.filter(a => gecerliSayisi(sh, kol, a.ad) < a.kontenjan).map(a => a.ad);
-    if (acik.length === 0) {
-      f.setAcceptingResponses(false).setCustomClosedFormMessage('Tüm atölyelerin kontenjanı dolmuştur. İlginiz için teşekkür ederiz.');
-    } else { soru.setChoiceValues(acik); f.setAcceptingResponses(true); }
-    return;
+  if (gecerliSayisi(sh, kol) >= AYARLAR.SEMINER_KONTENJAN) {
+    f.setAcceptingResponses(false)
+     .setCustomClosedFormMessage('Seminer kontenjanı (' + AYARLAR.SEMINER_KONTENJAN + ' kişi) dolmuştur. İlginiz için teşekkür ederiz.');
+  } else {
+    f.setAcceptingResponses(true);
   }
-  const limit = k === 'SEMINER' ? AYARLAR.SEMINER_KONTENJAN : AYARLAR.RASHID_ATOLYE.kontenjan;
-  if (gecerliSayisi(sh, kol) >= limit) {
-    f.setAcceptingResponses(false).setCustomClosedFormMessage('Kontenjan (' + limit + ' kişi) dolmuştur. İlginiz için teşekkür ederiz.');
-  } else { f.setAcceptingResponses(true); }
+}
+
+function atolyeKontenjanlariniGuncelle() {
+  const sh = SpreadsheetApp.openById(props.getProperty('TABLO')).getSheetByName('Atölye');
+  const kol = sutunlariHazirla(sh);
+  const f = FormApp.openById(props.getProperty('ATOLYE_FORM'));
+  const soru = f.getItems(FormApp.ItemType.MULTIPLE_CHOICE)
+    .find(it => it.getTitle() === 'Atölye seçimi').asMultipleChoiceItem();
+  const acik = AYARLAR.ATOLYELER.filter(a => gecerliSayisi(sh, kol, a.ad) < a.kontenjan).map(a => a.ad);
+  if (acik.length === 0) {
+    f.setAcceptingResponses(false).setCustomClosedFormMessage('Tüm atölyelerin kontenjanı dolmuştur. İlginiz için teşekkür ederiz.');
+  } else {
+    soru.setChoiceValues(acik);
+    f.setAcceptingResponses(true);
+  }
 }
 
 function kodUret(tur) {
@@ -321,7 +294,7 @@ function biletHtml(kisi, kod, etkinlik) {
   return '<div style="font-family:Arial,sans-serif;max-width:520px;border:1px solid #cfe9f2;border-radius:14px;overflow:hidden">' +
     '<div style="background:#0f3f70;color:#fff;padding:20px"><div style="font-size:22px;font-weight:bold">TRAUM Zirve 2026</div>' +
     '<div style="color:#7fd9ec">' + esc(etkinlik) + '</div></div>' +
-    '<div style="padding:20px"><p>Merhaba <b>' + esc(kisi.ad) + '</b>,</p><p>Kaydınız onaylandı. Etkinlik girişinde bu QR kodu ve kimliğinizi gösteriniz.</p>' +
+    '<div style="padding:20px"><p>Merhaba <b>' + esc(kisi.ad) + '</b>,</p><p>Kaydınız onaylandı. Etkinlik girişinde bu QR kodu ve öğrenci kartınızı / e-Devlet belgenizi gösteriniz.</p>' +
     '<div style="text-align:center;margin:18px 0"><img src="' + qr + '" width="220" height="220" alt="QR"><div style="font-size:20px;font-weight:bold;letter-spacing:2px">' + kod + '</div></div>' +
     '<p>📅 ' + AYARLAR.TARIH + '<br>📍 ' + AYARLAR.YER + '</p>' +
     '<p style="font-size:13px;color:#5b6478">Ayrıntılar: <a href="' + AYARLAR.SITE + '">' + AYARLAR.SITE + '</a></p></div></div>';
