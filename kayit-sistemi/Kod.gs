@@ -17,9 +17,11 @@ const AYARLAR = {
   SITE: 'https://cihangirkaplan.github.io/psikoloji-semineri/',
   ILETISIM_EPOSTA: 'traumzirve@gmail.com',
 
-  SEMINER_KONTENJAN: 400,
+  // GİZLİ LİMİTLER: sitede ve formda sayı GÖSTERİLMEZ.
+  // toplam = form bu sayıya ulaşınca kapanır · ogrenciMax = öğrenci sınırı (dolunca form yalnızca uzman/mezun kabul eder)
+  SEMINER_KONTENJAN: { toplam: 500, ogrenciMax: 200 },
 
-  RASHID_ATOLYE: { ad: 'Dr. Tayyab Rashid Atölyesi', kontenjan: 30, ucret: '___ TL' },
+  RASHID_ATOLYE: { ad: 'Dr. Tayyab Rashid Atölyesi', toplam: 300, ogrenciMax: 100, ucret: '___ TL' },
 
   // Rashid atölyesinden sonra 10-15 dk mola, ardından bu 11 atölye AYNI ANDA başlar.
   // Bu yüzden bir kişi bunlardan yalnızca BİRİNİ seçebilir. Hocalar belli olunca adları güncelleyin.
@@ -36,7 +38,12 @@ const AYARLAR = {
 };
 // ===================================================
 
-const DURUM = { BEKLIYOR: 'Onay Bekliyor', ONAY: 'Onaylandı', RED: 'Reddedildi', MUKERRER: 'Mükerrer' };
+const DURUM = { BEKLIYOR: 'Onay Bekliyor', ONAY: 'Onaylandı', RED: 'Reddedildi', MUKERRER: 'Mükerrer', DOLU: 'Kontenjan Dolu' };
+const GECERSIZ = [DURUM.RED, DURUM.MUKERRER, DURUM.DOLU]; // kontenjandan sayılmayanlar
+const TUR = 'Katılımcı türü';
+const OGR_SECENEK = 'Öğrenciyim (Psikoloji / PDR öğrencisi)';
+const MEZ_SECENEK = 'Uzman / Mezunum (psikolog, PDR uzmanı, Psikoloji / PDR mezunu)';
+const ONCELIK_NOTU = 'ÖNEMLİ: Kontenjanın dolması durumunda uzmanlara öncelik verilecektir.';
 const EK_SUTUNLAR = ['Kayıt Kodu', 'Durum', 'Not (red sebebi)', 'E-posta Gönderildi'];
 const SECIM = 'Atölye seçimi';
 const props = PropertiesService.getScriptProperties();
@@ -78,10 +85,10 @@ function kurulum() {
     'Belgeler tek tek kontrol edilir; uygun olmayan başvurular reddedilir.\n\n';
 
   const sf = formOlustur('TRAUM Zirve 2026 · Seminer ve Panel Kaydı (Ücretsiz)',
-    ortakAciklama + 'Seminer ücretsizdir. Kontenjan: ' + AYARLAR.SEMINER_KONTENJAN + ' kişi.', null, false);
+    ortakAciklama + 'Seminer ücretsizdir.\n\n' + ONCELIK_NOTU, null, false);
 
   const rf = formOlustur('TRAUM Zirve 2026 · Dr. Tayyab Rashid Atölyesi Kaydı (Ücretli)',
-    ortakAciklama + 'Kontenjan: ' + AYARLAR.RASHID_ATOLYE.kontenjan + ' kişi.\n\n' + odeme(AYARLAR.RASHID_ATOLYE.ucret), null, true);
+    ortakAciklama + ONCELIK_NOTU + '\n\n' + odeme(AYARLAR.RASHID_ATOLYE.ucret), null, true);
 
   const af = formOlustur('TRAUM Zirve 2026 · Atölye Kaydı (Ücretli)',
     ortakAciklama + 'Bu 11 atölye Dr. Rashid atölyesinden sonra AYNI SAATTE başlar; yalnızca BİR atölye seçebilirsiniz. ' +
@@ -127,7 +134,7 @@ function formOlustur(baslik, aciklama, secenekler, ucretli) {
   f.addTextItem().setTitle('Telefon').setHelpText('05XX XXX XX XX').setRequired(true)
     .setValidation(FormApp.createTextValidation().requireTextMatchesPattern('^[0-9 +()-]{10,20}$')
       .setHelpText('Lütfen geçerli bir telefon numarası girin.').build());
-  const tur = f.addMultipleChoiceItem().setTitle('Katılımcı türü').setRequired(true)
+  const tur = f.addMultipleChoiceItem().setTitle(TUR).setRequired(true)
     .setHelpText('Öğrenciyseniz öğrenci belgesi, mezunsanız mezun belgesi istenecek. Yanlış seçim yapılan başvurular reddedilir.');
 
   const ogr = f.addPageBreakItem().setTitle('Öğrenci bilgileri')
@@ -150,8 +157,8 @@ function formOlustur(baslik, aciklama, secenekler, ucretli) {
   kvkk(f);
 
   tur.setChoices([
-    tur.createChoice('Öğrenciyim (Psikoloji / PDR öğrencisi)', ogr),
-    tur.createChoice('Mezunum (Psikoloji / PDR mezunu, psikolog, PDR uzmanı vb.)', mez),
+    tur.createChoice(OGR_SECENEK, ogr),
+    tur.createChoice(MEZ_SECENEK, mez),
   ]);
   mez.setGoToPage(son); // Öğrenci bölümü bitince mezun bölümünü atla
 
@@ -197,6 +204,19 @@ function formGonderildi(e) {
         '<p>Bu e-posta adresiyle <b>' + esc(FORMLAR[k].etkinlik || 'atölyeler') + '</b> için daha önce başvuru yapılmış. İlk başvurunuz değerlendirilecektir.</p>' +
         (k === 'ATOLYE' ? '<p>Atölyeler aynı saatte olduğu için yalnızca bir atölyeye kaydolabilirsiniz.</p>' : ''));
       return;
+    }
+    // Gizli limit kontrolü (form kapanmadan aynı anda gelen başvurular için son güvenlik)
+    const lim = limitAl(k);
+    if (lim) {
+      const ogr = ogrenciMi(v(TUR));
+      const say = sayilar(sh, kol, row);
+      if (say.toplam >= lim.toplam || (ogr && say.ogrenci >= lim.ogrenciMax)) {
+        sh.getRange(row, kol['Durum']).setValue(DURUM.DOLU);
+        mailGonder(eposta, 'Kontenjan dolu',
+          '<p>' + esc(FORMLAR[k].etkinlik) + ' için ' + (ogr ? 'öğrenci ' : '') + 'kontenjanı dolmuştur. Başvurunuz için teşekkür ederiz.</p>');
+        kontenjanGuncelle(k);
+        return;
+      }
     }
     sh.getRange(row, kol['Kayıt Kodu'], 1, 2).setValues([[kodUret(FORMLAR[k].kod), DURUM.BEKLIYOR]]);
     kontenjanGuncelle(k);
@@ -261,7 +281,7 @@ function sutunlariHazirla(sh) {
   bas.forEach((n, i) => kol[n] = i + 1);
   {
     const kural = SpreadsheetApp.newDataValidation()
-      .requireValueInList([DURUM.BEKLIYOR, DURUM.ONAY, DURUM.RED, DURUM.MUKERRER], true).build();
+      .requireValueInList([DURUM.BEKLIYOR, DURUM.ONAY, DURUM.RED, DURUM.MUKERRER, DURUM.DOLU], true).build();
     sh.getRange(2, kol['Durum'], sh.getMaxRows() - 1, 1).setDataValidation(kural);
   }
   sh.setFrozenRows(1);
@@ -278,14 +298,14 @@ function mukerrerMi(sh, kol, row, eposta) {
   const iE = ['E-posta Adresi', 'Email Address', 'E-posta'].map(n => bas.indexOf(n)).find(i => i >= 0);
   return satirlar(sh).some((r, i) => i + 2 !== row &&
     String(r[iE]).trim().toLowerCase() === eposta &&
-    [DURUM.RED, DURUM.MUKERRER].indexOf(String(r[kol['Durum'] - 1])) < 0);
+    GECERSIZ.indexOf(String(r[kol['Durum'] - 1])) < 0);
 }
 
 function gecerliSayisi(sh, kol, atolye) {
   const bas = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
   const iA = bas.indexOf(SECIM);
   return satirlar(sh).filter(r =>
-    [DURUM.RED, DURUM.MUKERRER].indexOf(String(r[kol['Durum'] - 1])) < 0 &&
+    GECERSIZ.indexOf(String(r[kol['Durum'] - 1])) < 0 &&
     (!atolye || String(r[iA]) === atolye)).length;
 }
 
@@ -302,10 +322,54 @@ function kontenjanGuncelle(k) {
     } else { soru.setChoiceValues(acik); f.setAcceptingResponses(true); }
     return;
   }
-  const limit = k === 'SEMINER' ? AYARLAR.SEMINER_KONTENJAN : AYARLAR.RASHID_ATOLYE.kontenjan;
-  if (gecerliSayisi(sh, kol) >= limit) {
-    f.setAcceptingResponses(false).setCustomClosedFormMessage('Kontenjan (' + limit + ' kişi) dolmuştur. İlginiz için teşekkür ederiz.');
-  } else { f.setAcceptingResponses(true); }
+  // Seminer ve Rashid: gizli toplam limit + öğrenci limiti
+  const lim = limitAl(k);
+  const say = sayilar(sh, kol);
+  if (say.toplam >= lim.toplam) {
+    f.setAcceptingResponses(false).setCustomClosedFormMessage('Kontenjan dolmuştur. İlginiz için teşekkür ederiz.');
+    return;
+  }
+  f.setAcceptingResponses(true);
+  // Öğrenci kotası dolunca "Öğrenciyim" seçeneği kalkar; form yalnızca uzman/mezun kabul eder
+  const tur = f.getItems(FormApp.ItemType.MULTIPLE_CHOICE).find(it => it.getTitle() === TUR).asMultipleChoiceItem();
+  const sayfa = ad => f.getItems(FormApp.ItemType.PAGE_BREAK).map(i => i.asPageBreakItem()).find(p => p.getTitle() === ad);
+  const secenekler = [];
+  if (say.ogrenci < lim.ogrenciMax) secenekler.push(tur.createChoice(OGR_SECENEK, sayfa('Öğrenci bilgileri')));
+  secenekler.push(tur.createChoice(MEZ_SECENEK, sayfa('Mezun bilgileri')));
+  tur.setChoices(secenekler);
+  tur.setHelpText(say.ogrenci < lim.ogrenciMax
+    ? 'Öğrenciyseniz öğrenci belgesi, uzman/mezunsanız mezun belgesi istenecek. Yanlış seçim yapılan başvurular reddedilir.'
+    : 'Öğrenci kontenjanı dolmuştur; bu aşamada yalnızca uzman/mezun başvurusu alınmaktadır.');
+}
+
+function limitAl(k) {
+  if (k === 'SEMINER') return AYARLAR.SEMINER_KONTENJAN;
+  if (k === 'RASHID') return AYARLAR.RASHID_ATOLYE;
+  return null;
+}
+
+const ogrenciMi = tur => String(tur).indexOf('Öğrenci') === 0;
+
+/** Geçerli (bekleyen + onaylı) başvuru sayıları; haricSatir sayılmaz */
+function sayilar(sh, kol, haricSatir) {
+  const bas = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
+  const iT = bas.indexOf(TUR);
+  const say = { toplam: 0, ogrenci: 0 };
+  satirlar(sh).forEach((r, i) => {
+    if (i + 2 === haricSatir || GECERSIZ.indexOf(String(r[kol['Durum'] - 1])) > -1) return;
+    say.toplam++;
+    if (ogrenciMi(r[iT])) say.ogrenci++;
+  });
+  return say;
+}
+
+/** Anlık durumu görmek için çalıştırın (öğrenci / uzman / toplam) */
+function kontenjanDurumu() {
+  ['SEMINER', 'RASHID'].forEach(k => {
+    const sh = SpreadsheetApp.openById(props.getProperty('TABLO')).getSheetByName(FORMLAR[k].sayfa);
+    const s = sayilar(sh, sutunlariHazirla(sh)), l = limitAl(k);
+    Logger.log(FORMLAR[k].etkinlik + ': öğrenci ' + s.ogrenci + '/' + l.ogrenciMax + ' · uzman ' + (s.toplam - s.ogrenci) + ' · toplam ' + s.toplam + '/' + l.toplam);
+  });
 }
 
 function kodUret(tur) {

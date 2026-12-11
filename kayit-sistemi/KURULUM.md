@@ -8,7 +8,7 @@ Toplam süre: yaklaşık 15 dakika. Bir kez yapılır.
 | | Seminer ve Panel | Dr. Tayyab Rashid Atölyesi | 11 Atölye |
 |---|---|---|---|
 | Ücret | Ücretsiz | Ücretli | Ücretli |
-| Kontenjan | 400 · dolunca form kapanır | Tek kontenjan · dolunca form kapanır | Her atölye ayrı · dolan atölye listeden kalkar |
+| Kontenjan (gizli) | Toplam 500 · öğrenci en fazla 200 | Toplam 300 · öğrenci en fazla 100 | Her atölye ayrı · dolan atölye listeden kalkar |
 | Seçim | – | – | Aynı saatte oldukları için **yalnızca 1 atölye** |
 | Kod | TRAUM-S-0001 | TRAUM-R-0001 | TRAUM-A-0001 |
 
@@ -24,6 +24,13 @@ Akış: Rashid atölyesi → 10-15 dk mola → 11 atölye aynı anda başlar. Bi
 
 Diğer kurallar: onay/red e-postası, kontenjan ve mükerrer engeli her formda aynı çalışır (aynı e-postayla aynı forma ikinci başvuru → **Mükerrer**).
 
+### Gizli kontenjan (öğrenci / uzman)
+- Sayılar sitede ve formda **gösterilmez**; formda sadece "Kontenjanın dolması durumunda uzmanlara öncelik verilecektir" yazar.
+- Öğrenci sınırı dolunca formdaki **"Öğrenciyim" seçeneği otomatik kalkar**, form yalnızca uzman/mezun kabul eder. Toplam limit dolunca form tamamen kapanır.
+- Reddedilen başvurunun yeri boşalır, seçenek/form tekrar açılır.
+- Aynı anda gelen son başvurular sınırı aşarsa otomatik **"Kontenjan Dolu"** olur ve kişiye e-posta gider.
+- Anlık sayıları görmek için **`kontenjanDurumu`** fonksiyonunu çalıştırın.
+
 ## Hesap
 Kurulum **traumzirve@gmail.com** hesabıyla yapılır.
 
@@ -31,7 +38,7 @@ Kurulum **traumzirve@gmail.com** hesabıyla yapılır.
 Normal Gmail hesabı günde **en fazla 100 e-posta** gönderebilir. Bu yüzden yalnızca **onay (QR bilet)** ve **red** e-postaları gönderilir.
 - Her onay/red sonrası tablonun sağ altında **"Bugün kalan e-posta hakkı: N"** yazar.
 - Hak biterse sistem durumu otomatik olarak **Onay Bekliyor**'a geri alır ve uyarı gösterir; o kişileri ertesi gün onaylayın.
-- Pratik kural: **günde en fazla ~90 kişi onaylayın.** 400 kişi ≈ 5 gün.
+- Pratik kural: **günde en fazla ~90 kişi onaylayın.** 500 kişi ≈ 6 gün.
 
 ## Adımlar
 0. **Eski 2 formlu kurulumu yaptıysanız:** Apps Script'te kodun tamamını yeni `Kod.gs` ile değiştirin → 💾 → **`sifirla`** çalıştırın (yeni Drive izni ister). Eski formlar ve tablo çöp kutusuna gider.
