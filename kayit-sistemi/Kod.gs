@@ -73,7 +73,7 @@ function kurulum() {
   const odeme = ucret => 'ÜCRET: ' + ucret + '\nIBAN: ' + AYARLAR.IBAN + '\nAlıcı: ' + AYARLAR.HESAP_SAHIBI +
     '\nAçıklamaya: Ad Soyad + atölye adı\n\nÖdemeyi yaptıktan sonra formu doldurun ve dekontu yükleyin.';
   const ortakAciklama = AYARLAR.TARIH + ' · ' + AYARLAR.YER + '\n\n' +
-    'Katılım Psikoloji ve PDR bölümlerinin 3. ve 4. sınıf öğrencileri ile mezunlarına açıktır.\n' +
+    'Katılım Psikoloji ve PDR bölümlerinin tüm sınıflardaki (1-4) öğrencileri ile mezunlarına açıktır.\n' +
     'Öğrenciler e-Devlet barkodlu ÖĞRENCİ BELGESİ, mezunlar e-Devlet barkodlu MEZUN BELGESİ yükler. ' +
     'Belgeler tek tek kontrol edilir; uygun olmayan başvurular reddedilir.\n\n';
 
@@ -135,7 +135,7 @@ function formOlustur(baslik, aciklama, secenekler, ucretli) {
   f.addTextItem().setTitle('Üniversite').setRequired(true);
   f.addMultipleChoiceItem().setTitle('Bölüm')
     .setChoiceValues(['Psikoloji', 'Psikolojik Danışmanlık ve Rehberlik (PDR)']).setRequired(true);
-  f.addMultipleChoiceItem().setTitle('Sınıf').setChoiceValues(['3. sınıf', '4. sınıf']).setRequired(true);
+  f.addMultipleChoiceItem().setTitle('Sınıf').setChoiceValues(['Hazırlık', '1. sınıf', '2. sınıf', '3. sınıf', '4. sınıf']).setRequired(true);
 
   const mez = f.addPageBreakItem().setTitle('Mezun bilgileri')
     .setHelpText('e-Devlet → "Mezun Belgesi Sorgulama" üzerinden barkodlu belgenizi indirip bu bölüme yükleyin. ' +
@@ -150,7 +150,7 @@ function formOlustur(baslik, aciklama, secenekler, ucretli) {
   kvkk(f);
 
   tur.setChoices([
-    tur.createChoice('Öğrenciyim (Psikoloji / PDR 3. veya 4. sınıf)', ogr),
+    tur.createChoice('Öğrenciyim (Psikoloji / PDR öğrencisi)', ogr),
     tur.createChoice('Mezunum (Psikoloji / PDR mezunu, psikolog, PDR uzmanı vb.)', mez),
   ]);
   mez.setGoToPage(son); // Öğrenci bölümü bitince mezun bölümünü atla
