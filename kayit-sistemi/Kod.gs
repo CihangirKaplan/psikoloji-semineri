@@ -19,9 +19,9 @@ const AYARLAR = {
 
   // GİZLİ LİMİTLER: sitede ve formda sayı GÖSTERİLMEZ.
   // toplam = form bu sayıya ulaşınca kapanır · ogrenciMax = öğrenci sınırı (dolunca form yalnızca uzman/mezun kabul eder)
-  SEMINER_KONTENJAN: { toplam: 500, ogrenciMax: 200 },
+  SEMINER_KONTENJAN: { toplam: 400, ogrenciMax: 200 },
 
-  RASHID_ATOLYE: { ad: 'Dr. Tayyab Rashid Atölyesi', toplam: 300, ogrenciMax: 100, ucret: '___ TL' },
+  RASHID_ATOLYE: { ad: 'Dr. Tayyab Rashid Atölyesi', toplam: 250, ogrenciMax: 75, ucret: '___ TL' },
 
   // Rashid atölyesinden sonra 10-15 dk mola, ardından bu 11 atölye AYNI ANDA başlar.
   // Bu yüzden bir kişi bunlardan yalnızca BİRİNİ seçebilir. Hocalar belli olunca adları güncelleyin.
