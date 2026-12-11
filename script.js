@@ -33,9 +33,8 @@ document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click'
 
 // Kayıt formu linkleri: Google Form linkleri belli olunca aşağıya yazın, düğmeler otomatik aktifleşir
 // Yeni kurulumdan ("linkleriGoster") çıkan 3 viewform linkini buraya yazın
-const SEMINER_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSelElWAYlnjNfW13BwNC6whwfaDOUQo2J_0ZW5kljDLw5ZPMg/viewform';
-// Geçici: yeni Rashid formu kurulana kadar eski atölye formu (içinde Rashid seçeneği var)
-const RASHID_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSchE38EpE0R2XfiPRafhM8eKwNq5uFORYQ7iYop8n5yhWEAKA/viewform';
+const SEMINER_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfCEcNQeJf4pt8EFJ_voDMYNirOeZ7zB3pfBoVrqfdSzEcRmw/viewform';
+const RASHID_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdm2gMKc95mmQzkWDlatM5Sn1y6r-z79c-aDTSn2pjFEC0W2w/viewform';
 const ATOLYE_FORM_URL = '';
 [['seminerLink', SEMINER_FORM_URL, '🎤 Seminer Kayıt Formu ↗'], ['rashidLink', RASHID_FORM_URL, '🛠️ Rashid Atölyesi Formu ↗'], ['atolyeLink', ATOLYE_FORM_URL, '🧩 Atölye Kayıt Formu ↗']].forEach(([id, url, text]) => {
   const a = $(id);
