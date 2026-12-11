@@ -35,7 +35,7 @@ document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click'
 // Yeni kurulumdan ("linkleriGoster") çıkan 3 viewform linkini buraya yazın
 const SEMINER_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfCEcNQeJf4pt8EFJ_voDMYNirOeZ7zB3pfBoVrqfdSzEcRmw/viewform';
 const RASHID_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdm2gMKc95mmQzkWDlatM5Sn1y6r-z79c-aDTSn2pjFEC0W2w/viewform';
-const ATOLYE_FORM_URL = '';
+const ATOLYE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfkIvyllS5C8c5uZwzfQ57a9E6Dk0V3apQzVuTUrLzND8_B1A/viewform';
 [['seminerLink', SEMINER_FORM_URL, '🎤 Seminer Kayıt Formu ↗'], ['rashidLink', RASHID_FORM_URL, '🛠️ Rashid Atölyesi Formu ↗'], ['atolyeLink', ATOLYE_FORM_URL, '🧩 Atölye Kayıt Formu ↗']].forEach(([id, url, text]) => {
   const a = $(id);
   if (/^https:\/\//.test(url)) {
