@@ -14,7 +14,7 @@ const AYARLAR = {
   TARIH: '28 Aralık 2026',
   YER: 'Necmettin Erbakan Üniversitesi Ahmet Keleşoğlu Kütüphanesi, Konya',
   SITE: 'https://cihangirkaplan.github.io/psikoloji-semineri/',
-  ILETISIM_EPOSTA: '',            // Katılımcıların soru soracağı e-posta (boş bırakılabilir)
+  ILETISIM_EPOSTA: 'traumzirve@gmail.com',            // Katılımcıların soru soracağı e-posta (boş bırakılabilir)
 
   SEMINER_KONTENJAN: 400,
 
