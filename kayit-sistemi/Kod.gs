@@ -291,9 +291,9 @@ function kodUret(tur) {
 function biletHtml(kisi, kod, etkinlik) {
   // QR yalnızca kayıt kodunu içerir; kişisel bilgi QR servisine gönderilmez
   const qr = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + encodeURIComponent(kod);
-  return '<div style="font-family:Arial,sans-serif;max-width:520px;border:1px solid #dbe3f1;border-radius:14px;overflow:hidden">' +
-    '<div style="background:#1f3b73;color:#fff;padding:20px"><div style="font-size:22px;font-weight:bold">TRAUM Zirve 2026</div>' +
-    '<div style="color:#f2a541">' + esc(etkinlik) + '</div></div>' +
+  return '<div style="font-family:Arial,sans-serif;max-width:520px;border:1px solid #cfe9f2;border-radius:14px;overflow:hidden">' +
+    '<div style="background:#0f3f70;color:#fff;padding:20px"><div style="font-size:22px;font-weight:bold">TRAUM Zirve 2026</div>' +
+    '<div style="color:#7fd9ec">' + esc(etkinlik) + '</div></div>' +
     '<div style="padding:20px"><p>Merhaba <b>' + esc(kisi.ad) + '</b>,</p><p>Kaydınız onaylandı. Etkinlik girişinde bu QR kodu ve öğrenci kartınızı / e-Devlet belgenizi gösteriniz.</p>' +
     '<div style="text-align:center;margin:18px 0"><img src="' + qr + '" width="220" height="220" alt="QR"><div style="font-size:20px;font-weight:bold;letter-spacing:2px">' + kod + '</div></div>' +
     '<p>📅 ' + AYARLAR.TARIH + '<br>📍 ' + AYARLAR.YER + '</p>' +
