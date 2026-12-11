@@ -135,7 +135,7 @@ function formOlustur(baslik, aciklama, secenekler, ucretli) {
   f.addTextItem().setTitle('Üniversite').setRequired(true);
   f.addMultipleChoiceItem().setTitle('Bölüm')
     .setChoiceValues(['Psikoloji', 'Psikolojik Danışmanlık ve Rehberlik (PDR)']).setRequired(true);
-  f.addMultipleChoiceItem().setTitle('Sınıf').setChoiceValues(['Hazırlık', '1. sınıf', '2. sınıf', '3. sınıf', '4. sınıf']).setRequired(true);
+  f.addMultipleChoiceItem().setTitle('Sınıf').setChoiceValues(['1. sınıf', '2. sınıf', '3. sınıf', '4. sınıf']).setRequired(true);
 
   const mez = f.addPageBreakItem().setTitle('Mezun bilgileri')
     .setHelpText('e-Devlet → "Mezun Belgesi Sorgulama" üzerinden barkodlu belgenizi indirip bu bölüme yükleyin. ' +
