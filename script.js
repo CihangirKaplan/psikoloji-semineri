@@ -1,21 +1,24 @@
+// Güvenli öğe seçici: bir öğe sayfadan silinse bile diğer özellikler çalışmaya devam eder
+const $ = id => document.getElementById(id) || document.createElement('div');
+
 // Geri sayım (saat belli olunca buradaki T09:00 değerini güncelleyin)
 const target = new Date('2026-12-28T09:00:00+03:00');
 const pad = n => String(n).padStart(2, '0');
 function tick() {
   const diff = Math.max(0, target - new Date());
-  if (!diff) { const c = document.getElementById('countdown'); c.classList.add('done'); c.textContent = '🎉 Zirve başladı!'; return; }
-  document.getElementById('cd-d').textContent = Math.floor(diff / 864e5);
-  document.getElementById('cd-h').textContent = pad(Math.floor(diff / 36e5) % 24);
-  document.getElementById('cd-m').textContent = pad(Math.floor(diff / 6e4) % 60);
-  document.getElementById('cd-s').textContent = pad(Math.floor(diff / 1e3) % 60);
+  if (!diff) { const c = $('countdown'); c.classList.add('done'); c.textContent = '🎉 Zirve başladı!'; return; }
+  $('cd-d').textContent = Math.floor(diff / 864e5);
+  $('cd-h').textContent = pad(Math.floor(diff / 36e5) % 24);
+  $('cd-m').textContent = pad(Math.floor(diff / 6e4) % 60);
+  $('cd-s').textContent = pad(Math.floor(diff / 1e3) % 60);
 }
 tick(); setInterval(tick, 1000);
 
 // Menü
-const nav = document.getElementById('nav');
-const menu = document.getElementById('menu');
+const nav = $('nav');
+const menu = $('menu');
 
-document.getElementById('menuBtn').onclick = () => menu.classList.toggle('open');
+$('menuBtn').onclick = () => menu.classList.toggle('open');
 menu.querySelectorAll('a').forEach(a => a.onclick = () => menu.classList.remove('open'));
 
 // Kayıt sekmeleri (Panel / Atölye)
@@ -26,11 +29,11 @@ document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
 
 // Etkinlik kartlarındaki düğmeler doğru sekmeyi açar
 document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () =>
-  document.querySelector('.tab[data-tab="' + b.dataset.goto + '"]').click()));
+  (document.querySelector('.tab[data-tab="' + b.dataset.goto + '"]') || {click(){}}).click()));
 
 // KSYS kayıt linki: link belli olunca aşağıya yazın, düğme otomatik aktifleşir
 const KSYS_URL = '';
-const ksys = document.getElementById('ksysLink');
+const ksys = $('ksysLink');
 if (KSYS_URL) {
   ksys.href = KSYS_URL; ksys.target = '_blank'; ksys.rel = 'noopener';
   ksys.textContent = 'KSYS Kayıt Sayfasına Git ↗'; ksys.removeAttribute('aria-disabled');
@@ -44,15 +47,15 @@ const sections = links.map(a => document.querySelector(a.getAttribute('href')));
 function onScroll() {
   const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
   nav.classList.toggle('scrolled', y > 40);
-  document.getElementById('progress').style.width = (y / h * 100) + '%';
-  document.getElementById('toTop').classList.toggle('show', y > 600);
-  const kayit = document.getElementById('kayit').getBoundingClientRect();
-  document.getElementById('mobileCta').classList.toggle('show', y > 500 && (kayit.top > innerHeight || kayit.bottom < 0));
+  $('progress').style.width = (h > 0 ? y / h * 100 : 0) + '%';
+  $('toTop').classList.toggle('show', y > 600);
+  const kayit = $('kayit').getBoundingClientRect();
+  $('mobileCta').classList.toggle('show', y > 500 && (kayit.top > innerHeight || kayit.bottom < 0));
   let cur = -1; sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 140) cur = i; });
   links.forEach((a, i) => a.classList.toggle('active', i === cur));
 }
 addEventListener('scroll', onScroll, {passive: true}); onScroll();
-document.getElementById('toTop').onclick = () => scrollTo({top: 0, behavior: 'smooth'});
+$('toTop').onclick = () => scrollTo({top: 0, behavior: 'smooth'});
 
 // Kaydırınca beliren öğeler
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
@@ -62,7 +65,7 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2500); }
 
 // Takvime ekle (.ics dosyası indirir; saat belli olunca DTSTART/DTEND güncellenmeli)
-document.getElementById('calBtn').onclick = () => {
+$('calBtn').onclick = () => {
   const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//TRAUM//Zirve//TR','BEGIN:VEVENT','UID:traum-2026@zirve',
     'DTSTAMP:20261210T000000Z','DTSTART;VALUE=DATE:20261228','DTEND;VALUE=DATE:20261229',
     'SUMMARY:TRAUM Uluslararası Psikolojik Dayanıklılık Zirvesi',
@@ -76,8 +79,8 @@ document.getElementById('calBtn').onclick = () => {
 
 // Paylaş
 const shareText = 'TRAUM Uluslararası Psikolojik Dayanıklılık Zirvesi · 28 Aralık 2026 · Konya · Dr. Tayyab Rashid';
-document.getElementById('waBtn').href = 'https://wa.me/?text=' + encodeURIComponent(shareText + ' ' + location.href);
-document.getElementById('shareBtn').onclick = async () => {
+$('waBtn').href = 'https://wa.me/?text=' + encodeURIComponent(shareText + ' ' + location.href);
+$('shareBtn').onclick = async () => {
   if (navigator.share) { try { await navigator.share({title: 'TRAUM Zirve 2026', text: shareText, url: location.href}); } catch (e) {} }
-  else { await navigator.clipboard.writeText(location.href); toast('Bağlantı kopyalandı 🔗'); }
+  else { try { await navigator.clipboard.writeText(location.href); toast('Bağlantı kopyalandı 🔗'); } catch (e) { prompt('Bağlantıyı kopyalayın:', location.href); } }
 };
