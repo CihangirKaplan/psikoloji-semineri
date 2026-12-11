@@ -60,7 +60,7 @@ Normal Gmail hesabı günde **en fazla 100 e-posta** gönderebilir. Bu yüzden y
 
 ## Ekip günlük olarak ne yapacak?
 1. Kayıt tablosunda **Seminer**, **Rashid Atölyesi** ve **Atölyeler** sayfalarını açın. `Onay Bekliyor` satırlar yeni başvurulardır. (**Veri → Filtre oluştur** ile yalnızca bekleyenleri gösterebilirsiniz.)
-2. Satırdaki dosya linkinden belgeyi açın. `Katılımcı türü` ile belge türünün uyuştuğunu (öğrenci → öğrenci belgesi, mezun → mezun belgesi), belgede **Psikoloji/PDR** ve **öğrenci (her sınıf) veya mezun** yazdığını, adın formdaki adla aynı olduğunu kontrol edin. Şüpheli belgede barkodu **turkiye.gov.tr/belge-dogrulama** adresinden doğrulayın.
+2. Satırdaki dosya linkinden belgeyi açın. `Katılımcı türü` ile belge türünün uyuştuğunu (öğrenci → öğrenci belgesi, mezun → mezun belgesi), belgede **Psikoloji/PDR/Tıp** ve **öğrenci (her sınıf) veya mezun** yazdığını, adın formdaki adla aynı olduğunu kontrol edin. Şüpheli belgede barkodu **turkiye.gov.tr/belge-dogrulama** adresinden doğrulayın.
 3. **Atölyede ayrıca** banka hesabından paranın gerçekten geldiğini kontrol edin (dekonta tek başına güvenmeyin).
 4. Kontrol eden öğrenciler için: tabloyu ve formun dosya klasörünü onlarla paylaşın; iki kişi aynı satırı kontrol etmesin diye işi bölüşün (örn. bir kişi tek, bir kişi çift satırlar).
 5. **Durum** sütununu seçin:

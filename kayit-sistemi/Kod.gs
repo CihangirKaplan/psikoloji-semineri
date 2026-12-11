@@ -41,8 +41,8 @@ const AYARLAR = {
 const DURUM = { BEKLIYOR: 'Onay Bekliyor', ONAY: 'Onaylandı', RED: 'Reddedildi', MUKERRER: 'Mükerrer', DOLU: 'Kontenjan Dolu' };
 const GECERSIZ = [DURUM.RED, DURUM.MUKERRER, DURUM.DOLU]; // kontenjandan sayılmayanlar
 const TUR = 'Katılımcı türü';
-const OGR_SECENEK = 'Öğrenciyim (Psikoloji / PDR öğrencisi)';
-const MEZ_SECENEK = 'Uzman / Mezunum (psikolog, PDR uzmanı, Psikoloji / PDR mezunu)';
+const OGR_SECENEK = 'Öğrenciyim (Psikoloji / PDR / Tıp öğrencisi)';
+const MEZ_SECENEK = 'Uzman / Mezunum (psikolog, PDR uzmanı, hekim, Psikoloji / PDR / Tıp mezunu)';
 const ONCELIK_NOTU = 'ÖNEMLİ: Kontenjanın dolması durumunda uzmanlara öncelik verilecektir.';
 const EK_SUTUNLAR = ['Kayıt Kodu', 'Durum', 'Not (red sebebi)', 'E-posta Gönderildi'];
 const SECIM = 'Atölye seçimi';
@@ -80,7 +80,7 @@ function kurulum() {
   const odeme = ucret => 'ÜCRET: ' + ucret + '\nIBAN: ' + AYARLAR.IBAN + '\nAlıcı: ' + AYARLAR.HESAP_SAHIBI +
     '\nAçıklamaya: Ad Soyad + atölye adı\n\nÖdemeyi yaptıktan sonra formu doldurun ve dekontu yükleyin.';
   const ortakAciklama = AYARLAR.TARIH + ' · ' + AYARLAR.YER + '\n\n' +
-    'Katılım Psikoloji ve PDR bölümlerinin tüm sınıflardaki (1-4) öğrencileri ile mezunlarına açıktır.\n' +
+    'Katılım Psikoloji, PDR ve Tıp bölümlerinin tüm sınıflardaki (1-4) öğrencileri ile mezunlarına açıktır.\n' +
     'Öğrenciler e-Devlet barkodlu ÖĞRENCİ BELGESİ, mezunlar e-Devlet barkodlu MEZUN BELGESİ yükler. ' +
     'Belgeler tek tek kontrol edilir; uygun olmayan başvurular reddedilir.\n\n';
 
@@ -141,7 +141,7 @@ function formOlustur(baslik, aciklama, secenekler, ucretli) {
     .setHelpText('e-Devlet → "Öğrenci Belgesi Sorgulama" üzerinden barkodlu belgenizi indirip bu bölüme yükleyin.');
   f.addTextItem().setTitle('Üniversite').setRequired(true);
   f.addMultipleChoiceItem().setTitle('Bölüm')
-    .setChoiceValues(['Psikoloji', 'Psikolojik Danışmanlık ve Rehberlik (PDR)']).setRequired(true);
+    .setChoiceValues(['Psikoloji', 'Psikolojik Danışmanlık ve Rehberlik (PDR)', 'Tıp']).setRequired(true);
   f.addMultipleChoiceItem().setTitle('Sınıf').setChoiceValues(['1. sınıf', '2. sınıf', '3. sınıf', '4. sınıf']).setRequired(true);
 
   const mez = f.addPageBreakItem().setTitle('Mezun bilgileri')
@@ -149,7 +149,7 @@ function formOlustur(baslik, aciklama, secenekler, ucretli) {
       'Mezun belgesi olmayan başvurular kabul edilmez.');
   f.addTextItem().setTitle('Mezun olunan üniversite').setRequired(true);
   f.addMultipleChoiceItem().setTitle('Mezun olunan bölüm')
-    .setChoiceValues(['Psikoloji', 'Psikolojik Danışmanlık ve Rehberlik (PDR)']).setRequired(true);
+    .setChoiceValues(['Psikoloji', 'Psikolojik Danışmanlık ve Rehberlik (PDR)', 'Tıp']).setRequired(true);
   f.addTextItem().setTitle('Çalıştığınız kurum ve unvanınız').setHelpText('Örn: X Hastanesi, Psikolog (çalışmıyorsanız "-")').setRequired(true);
 
   const son = f.addPageBreakItem().setTitle(ucretli ? 'Ödeme ve onay' : 'Onay');
