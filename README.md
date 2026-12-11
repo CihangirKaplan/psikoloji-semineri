@@ -7,7 +7,7 @@ Zirvenin tanıtım ve kayıt web sitesi. Sade HTML, CSS ve JS ile yazıldı; kur
 ## Dosyalar
 - `index.html`: sayfa içeriği
 - `style.css`: tasarım (renkler en üstteki `:root` bölümünde)
-- `script.js`: geri sayım, menü, kayıt sekmeleri, paylaşım ve KSYS bağlantısı
+- `script.js`: geri sayım, menü, kayıt sekmeleri, paylaşım ve kayıt formu bağlantıları
 - `img/`: fotoğraflar
 
 ## Yayınlama (GitHub Pages)
@@ -15,5 +15,5 @@ Settings → Pages → Branch: `main` / `(root)` → Save
 
 ## Yapılacaklar
 - [ ] Program saatlerini ekle (`index.html` ve `script.js` içindeki geri sayım saati)
-- [ ] KSYS kayıt linkini `script.js` içindeki `KSYS_URL` satırına yaz
+- [ ] Google Form linklerini `script.js` içindeki `SEMINER_FORM_URL` ve `ATOLYE_FORM_URL` satırlarına yaz (kurulum: `kayit-sistemi/KURULUM.md`)
 - [ ] Sosyal medya bağlantılarını ve TRAUM logosunu ekle

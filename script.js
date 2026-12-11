@@ -31,15 +31,17 @@ document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
 document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () =>
   (document.querySelector('.tab[data-tab="' + b.dataset.goto + '"]') || {click(){}}).click()));
 
-// KSYS kayıt linki: link belli olunca aşağıya yazın, düğme otomatik aktifleşir
-const KSYS_URL = '';
-const ksys = $('ksysLink');
-if (KSYS_URL) {
-  ksys.href = KSYS_URL; ksys.target = '_blank'; ksys.rel = 'noopener';
-  ksys.textContent = 'KSYS Kayıt Sayfasına Git ↗'; ksys.removeAttribute('aria-disabled');
-} else {
-  ksys.onclick = e => e.preventDefault();
-}
+// Kayıt formu linkleri: Google Form linkleri belli olunca aşağıya yazın, düğmeler otomatik aktifleşir
+const SEMINER_FORM_URL = '';
+const ATOLYE_FORM_URL = '';
+[['seminerLink', SEMINER_FORM_URL, '🎤 Seminer Kayıt Formu ↗'], ['atolyeLink', ATOLYE_FORM_URL, '🛠️ Atölye Kayıt Formu ↗']].forEach(([id, url, text]) => {
+  const a = $(id);
+  if (/^https:\/\//.test(url)) {
+    a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = text; a.removeAttribute('aria-disabled');
+  } else {
+    a.addEventListener('click', e => { e.preventDefault(); toast('Kayıt formu çok yakında açılacak ⏳'); });
+  }
+});
 
 // Kaydırma: menü gölgesi, ilerleme çubuğu, yukarı düğmesi, mobil kayıt çubuğu, aktif menü
 const links = [...menu.querySelectorAll('a[href^="#"]:not(.btn)')];

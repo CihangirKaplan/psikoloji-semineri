@@ -120,7 +120,7 @@ h2{font-size:clamp(1.8rem,3.5vw,2.5rem);color:var(--primary);margin-bottom:18px}
 .steps p{opacity:.92;font-size:.96rem}
 .reg-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .btn-ghost.light{color:#fff}
-#ksysLink[aria-disabled]{opacity:.75;cursor:not-allowed}
+.reg-cta .btn[aria-disabled]{opacity:.75;cursor:not-allowed}
 
 /* Map */
 .map-wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:40px;align-items:center}
