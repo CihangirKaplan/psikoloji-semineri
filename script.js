@@ -1,8 +1,8 @@
 // Güvenli öğe seçici: bir öğe sayfadan silinse bile diğer özellikler çalışmaya devam eder
 const $ = id => document.getElementById(id) || document.createElement('div');
 
-// Geri sayım (saat belli olunca buradaki T09:00 değerini güncelleyin)
-const target = new Date('2026-12-28T09:00:00+03:00');
+// Geri sayım: zirve 28 Aralık 2026, saat 09:30 (Türkiye saati)
+const target = new Date('2026-12-28T09:30:00+03:00');
 const pad = n => String(n).padStart(2, '0');
 function tick() {
   const diff = Math.max(0, target - new Date());
@@ -36,7 +36,7 @@ document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click'
 const SEMINER_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfCEcNQeJf4pt8EFJ_voDMYNirOeZ7zB3pfBoVrqfdSzEcRmw/viewform';
 const RASHID_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdm2gMKc95mmQzkWDlatM5Sn1y6r-z79c-aDTSn2pjFEC0W2w/viewform';
 const ATOLYE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfkIvyllS5C8c5uZwzfQ57a9E6Dk0V3apQzVuTUrLzND8_B1A/viewform';
-[['seminerLink', SEMINER_FORM_URL, '🎤 Seminer Kayıt Formu ↗'], ['rashidLink', RASHID_FORM_URL, '🛠️ Rashid Atölyesi Formu ↗'], ['atolyeLink', ATOLYE_FORM_URL, '🧩 Atölye Kayıt Formu ↗']].forEach(([id, url, text]) => {
+[['heroSeminerLink', SEMINER_FORM_URL, '🎤 Seminere Hemen Kayıt ↗'], ['seminerLink', SEMINER_FORM_URL, '🎤 Seminer Kayıt Formu ↗'], ['rashidLink', RASHID_FORM_URL, '🛠️ Rashid Atölyesi Formu ↗'], ['atolyeLink', ATOLYE_FORM_URL, '🧩 Atölye Kayıt Formu ↗']].forEach(([id, url, text]) => {
   const a = $(id);
   if (/^https:\/\//.test(url)) {
     a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = text; a.removeAttribute('aria-disabled');
@@ -71,7 +71,7 @@ function toast(msg) { const t = document.createElement('div'); t.className = 'to
 // Takvime ekle (.ics dosyası indirir; saat belli olunca DTSTART/DTEND güncellenmeli)
 $('calBtn').onclick = () => {
   const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//TRAUM//Zirve//TR','BEGIN:VEVENT','UID:traum-2026@zirve',
-    'DTSTAMP:20261210T000000Z','DTSTART;VALUE=DATE:20261228','DTEND;VALUE=DATE:20261229',
+    'DTSTAMP:20261211T000000Z','DTSTART:20261228T063000Z',
     'SUMMARY:TRAUM Uluslararası Psikolojik Dayanıklılık Zirvesi',
     'DESCRIPTION:Dr. Tayyab Rashid - Acıdan Güce: Travma\\, Dayanıklılık ve İyileşme. ' + location.href,
     'LOCATION:Necmettin Erbakan Üniversitesi Ahmet Keleşoğlu Kütüphanesi\\, Konya','END:VEVENT','END:VCALENDAR'].join('\r\n');
