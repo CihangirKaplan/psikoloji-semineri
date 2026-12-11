@@ -35,6 +35,11 @@ const AYARLAR = {
 
   IBAN: 'TR__ ____ ____ ____ ____ ____ __',
   HESAP_SAHIBI: '________________',
+
+  // OTOMATİK BELGE KONTROLÜ: yüklenen PDF okunur; e-Devlet belgesi mi, isim tutuyor mu, bölüm uygun mu,
+  // aynı belge/dekont başkası tarafından kullanılmış mı bakılır. true = açıkça uygunsuz başvuru otomatik reddedilir.
+  // false = sadece "Otomatik Kontrol" sütununa uyarı yazılır, karar ekibindir.
+  OTOMATIK_RED: true,
 };
 // ===================================================
 
@@ -44,7 +49,9 @@ const TUR = 'Katılımcı türü';
 const OGR_SECENEK = 'Öğrenciyim (Psikoloji / PDR / Tıp öğrencisi)';
 const MEZ_SECENEK = 'Uzman / Mezunum (psikolog, PDR uzmanı, hekim, Psikoloji / PDR / Tıp mezunu)';
 const ONCELIK_NOTU = 'ÖNEMLİ: Kontenjanın dolması durumunda uzmanlara öncelik verilecektir.';
-const EK_SUTUNLAR = ['Kayıt Kodu', 'Durum', 'Not (red sebebi)', 'E-posta Gönderildi'];
+const EK_SUTUNLAR = ['Kayıt Kodu', 'Durum', 'Not (red sebebi)', 'E-posta Gönderildi', 'Otomatik Kontrol', 'Barkod No'];
+// Formdaki dosya yükleme sorularının BAŞLIKLARI (formda tam olarak böyle yazmalı)
+const SORU = { OGR_BELGE: 'e-Devlet öğrenci belgesi', MEZ_BELGE: 'e-Devlet mezun belgesi', DEKONT: 'Banka dekontu' };
 const SECIM = 'Atölye seçimi';
 const props = PropertiesService.getScriptProperties();
 
@@ -185,6 +192,7 @@ function linkleriGoster() {
 /* 2) YENİ KAYIT GELDİĞİNDE                                            */
 /* ------------------------------------------------------------------ */
 function formGonderildi(e) {
+  let kontrol = null;
   const lock = LockService.getScriptLock();
   lock.waitLock(30000); // Aynı anda gelen kayıtlar sırayla işlenir, kod çakışmaz
   try {
@@ -220,9 +228,119 @@ function formGonderildi(e) {
     }
     sh.getRange(row, kol['Kayıt Kodu'], 1, 2).setValues([[kodUret(FORMLAR[k].kod), DURUM.BEKLIYOR]]);
     kontenjanGuncelle(k);
+    kontrol = { sh: sh, row: row, k: k, v: v, eposta: eposta };
   } finally {
     lock.releaseLock();
   }
+  // Belge okuma birkaç saniye sürer; diğer başvuruları bekletmemek için kilit dışında yapılır
+  if (kontrol) otomatikKontrol(kontrol);
+}
+
+/* ------------------------------------------------------------------ */
+/* 2b) OTOMATİK BELGE KONTROLÜ                                          */
+/* ------------------------------------------------------------------ */
+function otomatikKontrol(c) {
+  const sh = c.sh, row = c.row, v = c.v;
+  const kol = sutunlariHazirla(sh);
+  const yaz = (sonuc, barkod) => sh.getRange(row, kol['Otomatik Kontrol'], 1, 2).setValues([[sonuc, barkod || '']]);
+  try {
+    const ogr = ogrenciMi(v(TUR));
+    const red = [], uyari = [];
+    let barkod = '';
+
+    // --- Öğrenci / mezun belgesi ---
+    const belgeId = dosyaId(v(ogr ? SORU.OGR_BELGE : SORU.MEZ_BELGE));
+    if (!belgeId) {
+      red.push(ogr ? 'Öğrenci belgesi yüklenmemiştir.' : 'Mezun belgesi yüklenmemiştir.');
+    } else {
+      const b = dosyaOku(belgeId, c.eposta);
+      const t = katla(b.metin);
+      if (b.tekrar && b.tekrar !== c.eposta) red.push('Yüklenen belge başka bir başvuruda kullanılmıştır.');
+      if (t.length < 40) {
+        uyari.push('Belge okunamadı (taranmış/fotoğraf olabilir) — elle kontrol edin');
+      } else {
+        if (!/e-?devlet|turkiye\.gov\.tr|barkod/.test(t)) red.push("Yüklenen belge e-Devlet'ten alınmış barkodlu belge değildir.");
+        const ogrBelgesi = /ogrenci belgesi/.test(t), mezBelgesi = /mezun belgesi|mezuniyet belgesi/.test(t);
+        if (ogr && !ogrBelgesi) red.push(mezBelgesi ? 'Formda "öğrenci" seçtiniz ancak mezun belgesi yüklediniz.' : 'Yüklenen belge öğrenci belgesi değildir.');
+        if (!ogr && !mezBelgesi) red.push(ogrBelgesi ? 'Formda "uzman/mezun" seçtiniz ancak öğrenci belgesi yüklediniz. Öğrenciyseniz formu "öğrenci" seçerek yeniden doldurun.' : 'Yüklenen belge e-Devlet mezun belgesi değildir.');
+        if (!/psikoloji|rehberlik|psikolojik danisma|\btip\b|tip fakultesi/.test(t)) red.push('Zirve yalnızca Psikoloji, PDR ve Tıp bölümlerine açıktır; belgenizde uygun bölüm görünmemektedir.');
+        const adlar = katla(v('Ad Soyad')).split(/\s+/).filter(x => x.length > 1);
+        const eksik = adlar.filter(a => t.indexOf(a) < 0);
+        if (adlar.length && eksik.length === adlar.length) red.push('Belgedeki ad soyad, formdaki bilgilerle eşleşmemektedir.');
+        else if (eksik.length) uyari.push('İsmin bir kısmı belgede bulunamadı (' + eksik.join(', ') + ')');
+        const m = b.metin.match(/barkod[^A-Za-z0-9]{0,15}(?:no|numaras[ıi])?[^A-Za-z0-9]{0,5}([A-Z0-9][A-Z0-9-]{7,})/i);
+        barkod = m ? m[1] : '';
+        if (!barkod) uyari.push('Barkod numarası okunamadı');
+      }
+    }
+
+    // --- Dekont (ücretli formlar) ---
+    if (FORMLAR[c.k].ucretli) {
+      const dId = dosyaId(v(SORU.DEKONT));
+      if (!dId) red.push('Dekont yüklenmemiştir.');
+      else {
+        const d = dosyaOku(dId, c.eposta);
+        if (d.tekrar && d.tekrar !== c.eposta) red.push('Yüklenen dekont başka bir başvuruda kullanılmıştır.');
+        const t = katla(d.metin);
+        if (t.length < 40) uyari.push('Dekont okunamadı — elle kontrol edin');
+        else {
+          if (!/dekont|havale|eft|fast|iban|alici|gonderen/.test(t)) uyari.push('Dekont banka dekontuna benzemiyor');
+          const iban = AYARLAR.IBAN.replace(/\D/g, '');
+          if (iban.length >= 20 && t.replace(/\D/g, '').indexOf(iban.slice(-10)) < 0) uyari.push("Dekontta zirvenin IBAN'ı bulunamadı");
+        }
+      }
+    }
+
+    if (red.length && AYARLAR.OTOMATIK_RED) {
+      yaz('❌ ' + red.join(' | '), barkod);
+      sh.getRange(row, kol['Durum']).setValue(DURUM.RED);
+      sh.getRange(row, kol['Not (red sebebi)']).setValue(red.join(' '));
+      if (MailApp.getRemainingDailyQuota() > 0) {
+        mailGonder(c.eposta, FORMLAR[c.k].etkinlik ? FORMLAR[c.k].etkinlik + ' başvurunuz hakkında' : 'Atölye başvurunuz hakkında',
+          '<p>Merhaba ' + esc(v('Ad Soyad')) + ',</p><p>Başvurunuz otomatik belge kontrolünden geçemedi:</p><ul>' +
+          red.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul><p>Eksikliği giderip formu yeniden doldurabilirsiniz.</p>');
+        sh.getRange(row, kol['E-posta Gönderildi']).setValue(new Date());
+      }
+      kontenjanGuncelle(c.k);
+    } else if (red.length || uyari.length) {
+      yaz('⚠️ ' + red.concat(uyari).join(' | '), barkod);
+    } else {
+      yaz('✅ Belge uygun görünüyor (barkodu yine de kontrol edin)', barkod);
+    }
+  } catch (err) {
+    yaz('⚠️ Otomatik kontrol yapılamadı: ' + err.message);
+  }
+}
+
+/** Form yanıtındaki Drive linkinden dosya kimliğini alır */
+function dosyaId(deger) {
+  const m = String(deger || '').match(/[?&]id=([\w-]+)/) || String(deger || '').match(/\/d\/([\w-]+)/);
+  return m ? m[1] : '';
+}
+
+/**
+ * PDF/görseli metne çevirir (Drive OCR) ve aynı dosyanın daha önce başka e-postayla yüklenip
+ * yüklenmediğini dosya özeti (MD5) ile kontrol eder. Gerekli: Hizmetler → Drive API (v3) ekli olmalı.
+ */
+function dosyaOku(id, eposta) {
+  const blob = DriveApp.getFileById(id).getBlob();
+  const ozet = Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, blob.getBytes())
+    .map(x => ('0' + (x & 255).toString(16)).slice(-2)).join('');
+  const anahtar = 'OZET_' + ozet;
+  const tekrar = props.getProperty(anahtar);
+  if (!tekrar) props.setProperty(anahtar, eposta); // bu dosyayı ilk yükleyen kişi
+  let metin = '';
+  const gecici = Drive.Files.create({ name: 'gecici-ocr', mimeType: MimeType.GOOGLE_DOCS }, blob, { ocrLanguage: 'tr' });
+  try { metin = DocumentApp.openById(gecici.id).getBody().getText(); }
+  finally { Drive.Files.remove(gecici.id); }
+  return { metin: metin, tekrar: tekrar };
+}
+
+/** Türkçe karakterleri sadeleştirip küçük harfe çevirir (karşılaştırma için) */
+function katla(s) {
+  return String(s || '').replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase()
+    .replace(/[çÇ]/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u')
+    .replace(/\s+/g, ' ');
 }
 
 /* ------------------------------------------------------------------ */

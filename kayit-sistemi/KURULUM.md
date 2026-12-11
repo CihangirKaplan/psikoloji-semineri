@@ -31,6 +31,14 @@ Diğer kurallar: onay/red e-postası, kontenjan ve mükerrer engeli her formda a
 - Aynı anda gelen son başvurular sınırı aşarsa otomatik **"Kontenjan Dolu"** olur ve kişiye e-posta gider.
 - Anlık sayıları görmek için **`kontenjanDurumu`** fonksiyonunu çalıştırın.
 
+### Otomatik belge kontrolü
+Her başvuruda yüklenen dosya otomatik okunur ve tabloda **Otomatik Kontrol** ile **Barkod No** sütunlarına sonuç yazılır:
+- ✅ Uygun görünüyor · ⚠️ Elle bakılmalı · ❌ Otomatik reddedildi (kişiye sebebiyle e-posta gider)
+- Kontrol edilenler: e-Devlet belgesi mi, seçilen türle (öğrenci/mezun) belge türü uyuşuyor mu, bölüm Psikoloji/PDR/Tıp mı, ad soyad belgede geçiyor mu, **aynı belge veya dekont başka bir e-postayla daha önce yüklenmiş mi**.
+- Kurulum: Apps Script'te solda **Hizmetler (+)** → **Drive API** → **Ekle**.
+- Belge sorularında dosya türü **yalnızca PDF** olmalı (e-Devlet PDF verir; fotoğraf okunamaz).
+- Otomatik kontrol barkodu e-Devlet'e sormaz; şüpheli/⚠️ satırlarda barkodu **turkiye.gov.tr/belge-dogrulama**'da doğrulayın. Onay kararı yine ekibindir.
+
 ## Hesap
 Kurulum **traumzirve@gmail.com** hesabıyla yapılır.
 
