@@ -46,7 +46,7 @@ const AYARLAR = {
 
   // YEDEK: her gece tablonun kopyası + CSV, bu klasöre kaydedilir; YEDEK_GUN günden eski yedekler çöpe gider.
   YEDEK_KLASOR: 'TRAUM Zirve · Yedekler',
-  YEDEK_GUN: 30,
+  YEDEK_GUN: 20,
 };
 // ===================================================
 
