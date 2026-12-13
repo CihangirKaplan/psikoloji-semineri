@@ -483,10 +483,10 @@ function tabloDuzenlendi(e) {
 
   if (yeni === DURUM.ONAY || yeni === DURUM.RED) {
     // Güvenlik kapıları: yanlış satıra e-posta gitmesin
-    if (!kod) return engelle('Bu satırın kayıt kodu yok (başvuru henüz işlenmemiş). Birkaç dakika bekleyin.');
     if (onceki === DURUM.MUKERRER || onceki === DURUM.DOLU) {
       return engelle('Bu satır "' + onceki + '". Onaylanamaz/reddedilemez. İlk başvuruyu kontrol edin.');
     }
+    if (!kod) return engelle('Bu satırın kayıt kodu yok (başvuru henüz işlenmemiş). Birkaç dakika bekleyin.');
     if (!eposta || eposta.indexOf('@') < 0) return engelle('Satırda geçerli bir e-posta adresi yok.');
     // Gmail günlük e-posta sınırı (normal hesapta 100): hak bittiyse işlemi geri al
     if (MailApp.getRemainingDailyQuota() < 1) {
