@@ -249,9 +249,10 @@ function kayitIsle(sh, row, v, sessiz) {
           '<p>' + esc(FORMLAR[k].etkinlik) + ' için ' + (ogr ? 'öğrenci ' : '') + 'kontenjanı dolmuştur. Başvurunuz için teşekkür ederiz.</p>'));
         if (!sessiz) sonra.push(() => kontenjanGuncelle(k));
       } else {
-        sh.getRange(row, kol['Kayıt Kodu'], 1, 2).setValues([[kodUret(FORMLAR[k].kod), DURUM.BEKLIYOR]]);
+        const yeniKod = kodUret(FORMLAR[k].kod);
+        sh.getRange(row, kol['Kayıt Kodu'], 1, 2).setValues([[yeniKod, DURUM.BEKLIYOR]]);
         if (!sessiz) sonra.push(() => kontenjanGuncelle(k));
-        kontrol = { sh: sh, row: row, k: k, v: v, eposta: eposta };
+        kontrol = { sh: sh, row: row, k: k, v: v, eposta: eposta, kod: yeniKod };
       }
     }
   } finally {
@@ -348,9 +349,15 @@ function canliIsaretiKaldir() { props.deleteProperty('CANLI'); Logger.log('CANLI
 /* 2b) OTOMATİK BELGE KONTROLÜ                                          */
 /* ------------------------------------------------------------------ */
 function otomatikKontrol(c) {
-  const sh = c.sh, row = c.row, v = c.v;
+  const sh = c.sh, v = c.v;
   const kol = sutunlariHazirla(sh);
-  const yaz = (sonuc, barkod) => sh.getRange(row, kol['Otomatik Kontrol'], 1, 2).setValues([[sonuc, barkod || '']]);
+  // Belge okuma sırasında satırlar kaymış olabilir: sonucu yazmadan önce satırı KAYIT KODUYLA yeniden buluruz
+  const bul = () => kodSatiri(sh, kol, c.kod);
+  const yaz = (sonuc, barkod) => {
+    const r = bul();
+    if (!r) { Logger.log('Otomatik kontrol: ' + c.kod + ' tabloda bulunamadı, sonuç yazılmadı.'); return; }
+    sh.getRange(r, kol['Otomatik Kontrol'], 1, 2).setValues([[sonuc, barkod || '']]);
+  };
   try {
     const ogr = ogrenciMi(v(TUR));
     const red = [], uyari = [];
@@ -399,7 +406,9 @@ function otomatikKontrol(c) {
       }
     }
 
+    const row = bul(); // yazım için güncel satır (0 = bulunamadı)
     if (red.length && AYARLAR.OTOMATIK_RED) {
+      if (!row) { Logger.log('Otomatik red: ' + c.kod + ' tabloda bulunamadı, işlem yapılmadı.'); return; }
       yaz('❌ ' + red.join(' | '), barkod);
       sh.getRange(row, kol['Durum']).setValue(DURUM.RED);
       sh.getRange(row, kol['Not (red sebebi)']).setValue(red.join(' '));
@@ -418,6 +427,16 @@ function otomatikKontrol(c) {
   } catch (err) {
     yaz('⚠️ Otomatik kontrol yapılamadı: ' + err.message);
   }
+}
+
+/** Kayıt koduna göre satır numarasını bulur (bulunamazsa 0) */
+function kodSatiri(sh, kol, kod) {
+  if (!kod) return 0;
+  const n = sh.getLastRow();
+  if (n < 2) return 0;
+  const vals = sh.getRange(2, kol['Kayıt Kodu'], n - 1, 1).getValues();
+  for (let i = 0; i < vals.length; i++) if (String(vals[i][0]).trim() === kod) return i + 2;
+  return 0;
 }
 
 /** Form yanıtındaki Drive linkinden dosya kimliğini alır */
