@@ -1,0 +1,7 @@
+# GitHub Pages depodaki HER dosyayı herkese açık yayınlar.
+# İç dosyalar (kayıt sistemi kodu, kontrol rehberi, notlar, kontenjan/IBAN bilgisi) bu depoya konmaz.
+# Bunları kendi bilgisayarınızda "ozel/" klasöründe ya da özel bir Google Drive klasöründe tutun.
+ozel/
+kayit-sistemi/
+kontrol-rehberi.html
+NOTLAR.md
