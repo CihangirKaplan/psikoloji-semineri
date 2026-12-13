@@ -42,7 +42,7 @@ const AYARLAR = {
   // OTOMATİK BELGE KONTROLÜ: yüklenen PDF okunur; e-Devlet belgesi mi, isim tutuyor mu, bölüm uygun mu,
   // aynı belge/dekont başkası tarafından kullanılmış mı bakılır. true = açıkça uygunsuz başvuru otomatik reddedilir.
   // false = sadece "Otomatik Kontrol" sütununa uyarı yazılır, karar ekibindir.
-  OTOMATIK_RED: true,
+  OTOMATIK_RED: false,
 
   // YEDEK: her gece tablonun kopyası + CSV, bu klasöre kaydedilir; YEDEK_GUN günden eski yedekler çöpe gider.
   YEDEK_KLASOR: 'TRAUM Zirve · Yedekler',
