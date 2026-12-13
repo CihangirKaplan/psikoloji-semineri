@@ -13,7 +13,14 @@ Zirvenin tanıtım ve kayıt web sitesi. Sade HTML, CSS ve JS ile yazıldı; kur
 ## Yayınlama (GitHub Pages)
 Settings → Pages → Branch: `main` / `(root)` → Save
 
+## Önemli: bu depoya neler konmaz?
+GitHub Pages, depodaki **tüm dosyaları** herkese açık yayınlar. Bu yüzden şunlar depoya **konmaz**:
+- Kayıt sisteminin (Google Apps Script) kodu, kurulum notları, kontenjan sayıları, IBAN / hesap bilgileri
+- Kontrol ekibinin iç rehberi ve kişisel notlar
+- Kişisel e-posta adresleri
+
+Bunlar kendi bilgisayarınızda `ozel/` klasöründe (`.gitignore` ile dışarıda bırakılır) ya da özel bir Google Drive klasöründe tutulur.
+
 ## Yapılacaklar
-- [ ] Program saatlerini ekle (`index.html` ve `script.js` içindeki geri sayım saati)
-- [ ] Google Form linklerini `script.js` içindeki `SEMINER_FORM_URL` ve `ATOLYE_FORM_URL` satırlarına yaz (kurulum: `kayit-sistemi/KURULUM.md`)
-- [ ] Sosyal medya bağlantılarını ve TRAUM logosunu ekle
+- [ ] Program saatlerini ekle (`index.html` içindeki `--:--` satırları)
+- [ ] Sosyal medya bağlantılarını ekle
