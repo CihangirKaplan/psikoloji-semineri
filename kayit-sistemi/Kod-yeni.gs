@@ -56,7 +56,7 @@ const TUR = 'Katılımcı türü';
 const OGR_SECENEK = 'Öğrenciyim (Psikoloji / PDR / Tıp öğrencisi)';
 const MEZ_SECENEK = 'Uzman / Mezunum (psikolog, PDR uzmanı, hekim, Psikoloji / PDR / Tıp mezunu)';
 const ONCELIK_NOTU = 'ÖNEMLİ: Kontenjanın dolması durumunda uzmanlara öncelik verilecektir.';
-const EK_SUTUNLAR = ['Kayıt Kodu', 'Durum', 'Not (red sebebi)', 'E-posta Gönderildi', 'Otomatik Kontrol', 'Barkod No'];
+const EK_SUTUNLAR = ['Kayıt Kodu', 'Durum', 'Not (red sebebi)', 'E-posta Gönderildi', 'Otomatik Kontrol', 'Barkod No', 'Hata'];
 // Formdaki dosya yükleme sorularının BAŞLIKLARI (formda tam olarak böyle yazmalı)
 const SORU = { OGR_BELGE: 'e-Devlet öğrenci belgesi', MEZ_BELGE: 'e-Devlet mezun belgesi', DEKONT: 'Banka dekontu' };
 const SECIM = 'Atölye seçimi';
@@ -472,22 +472,46 @@ function tabloDuzenlendi(e) {
   const kisi = { ad: al('Ad Soyad'), atolye: etkinlik };
   const kod = al('Kayıt Kodu');
 
-  // Gmail günlük e-posta sınırı (normal hesapta 100): hak bittiyse işlemi geri al
-  if ((yeni === DURUM.ONAY || yeni === DURUM.RED) && MailApp.getRemainingDailyQuota() < 1) {
-    e.range.setValue(DURUM.BEKLIYOR);
-    e.source.toast('Bugünkü e-posta hakkı doldu. Bu kişiyi yarın tekrar onaylayın/reddedin.', '⚠️ Günlük sınır', 10);
-    return;
+  const hataCell = sh.getRange(row, kol['Hata']);
+  const onceki = e.oldValue === undefined ? '' : String(e.oldValue);
+  // Kararı geri alır: Durum eski değerine döner, sebep "Hata" sütununa yazılır, ekrana uyarı çıkar
+  const engelle = (mesaj) => {
+    e.range.setValue(onceki);
+    hataCell.setValue(Utilities.formatDate(new Date(), 'Europe/Istanbul', 'dd.MM HH:mm') + ' · ' + mesaj);
+    e.source.toast(mesaj, '⚠️ İşlem geri alındı', 10);
+  };
+
+  if (yeni === DURUM.ONAY || yeni === DURUM.RED) {
+    // Güvenlik kapıları: yanlış satıra e-posta gitmesin
+    if (!kod) return engelle('Bu satırın kayıt kodu yok (başvuru henüz işlenmemiş). Birkaç dakika bekleyin.');
+    if (onceki === DURUM.MUKERRER || onceki === DURUM.DOLU) {
+      return engelle('Bu satır "' + onceki + '". Onaylanamaz/reddedilemez. İlk başvuruyu kontrol edin.');
+    }
+    if (!eposta || eposta.indexOf('@') < 0) return engelle('Satırda geçerli bir e-posta adresi yok.');
+    // Gmail günlük e-posta sınırı (normal hesapta 100): hak bittiyse işlemi geri al
+    if (MailApp.getRemainingDailyQuota() < 1) {
+      return engelle('Bugünkü e-posta hakkı doldu. Bu kişiyi yarın tekrar onaylayın/reddedin.');
+    }
   }
 
-  if (yeni === DURUM.ONAY) {
-    mailGonder(eposta, etkinlik + ' kaydınız onaylandı · ' + kod, biletHtml(kisi, kod, etkinlik));
-    sh.getRange(row, kol['E-posta Gönderildi']).setValue(new Date());
-  } else if (yeni === DURUM.RED) {
-    const not = al('Not (red sebebi)') || (FORMLAR[k].ucretli ? 'Ödeme veya belge kontrolünde bir sorun tespit edildi.' : 'Belge kontrolünde bir sorun tespit edildi.');
-    mailGonder(eposta, etkinlik + ' başvurunuz hakkında · ' + kod,
-      '<p>Merhaba ' + esc(kisi.ad) + ',</p><p><b>' + esc(kisi.atolye) + '</b> başvurunuz onaylanamadı.</p>' +
-      '<p><b>Sebep:</b> ' + esc(not) + '</p><p>Eksikliği giderip formu yeniden doldurabilirsiniz.</p>');
-    sh.getRange(row, kol['E-posta Gönderildi']).setValue(new Date());
+  try {
+    if (yeni === DURUM.ONAY) {
+      mailGonder(eposta, etkinlik + ' kaydınız onaylandı · ' + kod, biletHtml(kisi, kod, etkinlik));
+      sh.getRange(row, kol['E-posta Gönderildi']).setValue(new Date());
+    } else if (yeni === DURUM.RED) {
+      const not = al('Not (red sebebi)') || (FORMLAR[k].ucretli ? 'Ödeme veya belge kontrolünde bir sorun tespit edildi.' : 'Belge kontrolünde bir sorun tespit edildi.');
+      mailGonder(eposta, etkinlik + ' başvurunuz hakkında · ' + kod,
+        '<p>Merhaba ' + esc(kisi.ad) + ',</p><p><b>' + esc(kisi.atolye) + '</b> başvurunuz onaylanamadı.</p>' +
+        '<p><b>Sebep:</b> ' + esc(not) + '</p><p>Eksikliği giderip formu yeniden doldurabilirsiniz.</p>');
+      sh.getRange(row, kol['E-posta Gönderildi']).setValue(new Date());
+    }
+    if (yeni === DURUM.ONAY || yeni === DURUM.RED) hataCell.clearContent();
+  } catch (err) {
+    // E-posta gönderilemedi: "Onaylandı" kalmasın, sebep satıra yazılsın
+    e.range.setValue(DURUM.BEKLIYOR);
+    hataCell.setValue(Utilities.formatDate(new Date(), 'Europe/Istanbul', 'dd.MM HH:mm') + ' · E-posta gönderilemedi: ' + err.message);
+    e.source.toast('E-posta gönderilemedi: ' + err.message, '⚠️ ' + kod, 10);
+    return;
   }
   kontenjanGuncelle(k);
   if (yeni === DURUM.ONAY || yeni === DURUM.RED) {
