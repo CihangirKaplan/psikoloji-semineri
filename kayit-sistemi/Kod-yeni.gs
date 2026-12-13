@@ -238,25 +238,15 @@ function kayitIsle(sh, row, v, sessiz) {
       // Gizli limit kontrolü (form kapanmadan aynı anda gelen başvurular için son güvenlik)
       const lim = limitAl(k);
       let dolu = false, ogr = false;
-      let atolyeDoluMu = false;
       if (lim) {
         ogr = ogrenciMi(v(TUR));
         const say = sayilar(sh, kol, row);
         dolu = say.toplam >= lim.toplam || (ogr && say.ogrenci >= lim.ogrenciMax);
-      } else if (k === 'ATOLYE') {
-        // Atölye bazında son güvenlik: seçilen atölyenin kontenjanı dolduysa bu başvuru "Kontenjan Dolu" olur
-        const a = AYARLAR.ATOLYELER.find(x => x.ad === v(SECIM));
-        if (a && atolyeSayisi(sh, kol, a.ad, row) >= a.kontenjan) { dolu = true; atolyeDoluMu = true; }
       }
       if (dolu) {
         sh.getRange(row, kol['Durum']).setValue(DURUM.DOLU);
-        if (atolyeDoluMu) {
-          // Atölye doluluğunda e-posta GÖNDERİLMEZ; ekip kişiye elle haber verir
-          sh.getRange(row, kol['Not (red sebebi)']).setValue('Atölye kontenjanı doldu: ' + v(SECIM));
-        } else {
-          sonra.push(() => mailGonder(eposta, 'Kontenjan dolu',
-            '<p>' + esc(FORMLAR[k].etkinlik) + ' için ' + (ogr ? 'öğrenci ' : '') + 'kontenjanı dolmuştur. Başvurunuz için teşekkür ederiz.</p>'));
-        }
+        sonra.push(() => mailGonder(eposta, 'Kontenjan dolu',
+          '<p>' + esc(FORMLAR[k].etkinlik) + ' için ' + (ogr ? 'öğrenci ' : '') + 'kontenjanı dolmuştur. Başvurunuz için teşekkür ederiz.</p>'));
         if (!sessiz) sonra.push(() => kontenjanGuncelle(k));
       } else {
         sh.getRange(row, kol['Kayıt Kodu'], 1, 2).setValues([[kodUret(FORMLAR[k].kod), DURUM.BEKLIYOR]]);
@@ -568,15 +558,6 @@ function gecerliSayisi(sh, kol, atolye) {
   return satirlar(sh).filter(r =>
     GECERSIZ.indexOf(String(r[kol['Durum'] - 1])) < 0 &&
     (!atolye || String(r[iA]) === atolye)).length;
-}
-
-/** Bir atölyedeki geçerli (bekleyen + onaylı) başvuru sayısı; haricSatir sayılmaz */
-function atolyeSayisi(sh, kol, atolye, haricSatir) {
-  const bas = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
-  const iA = bas.indexOf(SECIM);
-  return satirlar(sh).filter((r, i) => i + 2 !== haricSatir &&
-    GECERSIZ.indexOf(String(r[kol['Durum'] - 1])) < 0 &&
-    String(r[iA]) === atolye).length;
 }
 
 function kontenjanGuncelle(k) {
