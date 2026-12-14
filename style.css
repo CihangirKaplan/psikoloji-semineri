@@ -238,3 +238,9 @@ details p{margin-top:10px;color:var(--muted)}
 .compact .contact .card h3{font-size:.8rem;margin:0;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .compact .contact .card p{font-size:.9rem;margin:0}
 .compact .contact .card .txt{min-width:0}
+/* İletişim şeridi */
+.contact-strip{padding:22px 0;background:#fff;border-top:1px solid #e3edf3}
+.contact-strip .container{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 22px;font-size:.95rem}
+.contact-strip .cs-title{color:var(--muted);font-weight:600}
+.contact-strip a{display:inline-flex;align-items:center;gap:7px;color:var(--primary-2);font-weight:600}
+.contact-strip a:hover{color:var(--primary)}
