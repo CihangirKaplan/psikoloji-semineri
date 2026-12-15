@@ -99,3 +99,25 @@ $('shareBtn').onclick = async () => {
   if (navigator.share) { try { await navigator.share({title: 'TRAUM Zirve 2026', text: shareText, url: location.href}); } catch (e) {} }
   else { try { await navigator.clipboard.writeText(location.href); toast('Bağlantı kopyalandı 🔗'); } catch (e) { prompt('Bağlantıyı kopyalayın:', location.href); } }
 };
+
+// Program: zirve günü saate göre o anki oturum vurgulanır; diğer zamanlarda ilk oturum vurgulu kalır
+(function () {
+  const items = Array.from(document.querySelectorAll('.timeline li'));
+  if (!items.length) return;
+  const starts = items.map(li => {
+    const m = (li.querySelector('.time') || {}).textContent.match(/(\d{1,2}):(\d{2})/);
+    return m ? +m[1] * 60 + +m[2] : 0;
+  });
+  function guncelle() {
+    let idx = 0;
+    const tr = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Istanbul' }));
+    const gun = tr.getFullYear() === 2026 && tr.getMonth() === 11 && tr.getDate() === 28;
+    if (gun) {
+      const dk = tr.getHours() * 60 + tr.getMinutes();
+      starts.forEach((b, i) => { if (dk >= b) idx = i; });
+    }
+    items.forEach((li, i) => li.classList.toggle('now', i === idx));
+  }
+  guncelle();
+  setInterval(guncelle, 60000);
+})();
