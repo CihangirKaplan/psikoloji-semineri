@@ -301,10 +301,9 @@ svg.i{display:inline-block;vertical-align:-3px;margin-right:7px;flex:none}
 .event details.ev-more summary::after{border-color:var(--primary-text)}
 .event h3+p{margin-top:10px}
 @media (min-width:981px){
-.events.three{gap:0 24px}
-.events.three .event{display:grid;grid-template-rows:subgrid;grid-row:span 4;align-content:start}
-.events.three .ev-head{display:flex;flex-direction:column}
-.events.three .event .btn{margin-top:0;justify-self:start;align-self:start}
+.events.three{align-items:start}
+.events.three .event .btn{margin-top:0}
+}
 }
 
 /* ---- Giriş başlığı: tek font, tek boyut ---- */
