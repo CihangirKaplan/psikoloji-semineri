@@ -321,9 +321,3 @@ svg.i{display:inline-block;vertical-align:-3px;margin-right:7px;flex:none}
 .about-cards .ico svg.i{width:20px;height:20px}
 .about-cards h3{font-size:1.05rem;margin-bottom:4px}
 .about-cards p{font-size:.88rem;line-height:1.5}
-.about-cards{gap:12px;margin-top:24px}
-.about-cards .card{padding:15px 16px}
-.about-cards .ico{width:32px;height:32px;border-radius:9px;margin-bottom:8px}
-.about-cards .ico svg.i{width:17px;height:17px}
-.about-cards h3{font-size:1rem;margin-bottom:2px}
-.about-cards p{font-size:.84rem;line-height:1.45}
