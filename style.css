@@ -244,3 +244,14 @@ details p{margin-top:10px;color:var(--muted)}
 .contact-strip .cs-title{color:var(--muted);font-weight:600}
 .contact-strip a{display:inline-flex;align-items:center;gap:7px;color:var(--primary-2);font-weight:600}
 .contact-strip a:hover{color:var(--primary)}
+/* Atölye listesi */
+.ws-intro{color:var(--muted);margin:6px 0 18px;max-width:760px}
+.ws-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ws{background:#fff;border-radius:var(--radius);padding:22px 24px;border-top:4px solid var(--accent);box-shadow:0 6px 24px rgba(15,63,112,.08);display:flex;flex-direction:column}
+.ws-no{font-size:.75rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--primary-2)}
+.ws h4{color:var(--primary);font-size:1.05rem;line-height:1.4;margin:8px 0 12px}
+.ws .who{margin:auto 0 0}
+.ws.soon{background:transparent;border:2px dashed #b9cfdc;box-shadow:none}
+.ws.soon h4{color:var(--muted);font-weight:600}
+@media (max-width:980px){.ws-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.ws-grid{grid-template-columns:1fr}}
