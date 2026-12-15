@@ -395,3 +395,4 @@ h2{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:70
 .nav nav{gap:30px}
 .nav nav a.btn{padding:11px 24px;font-size:1rem}
 .hero{padding-top:132px}
+@media (max-width:860px){.nav .logo{font-size:1.6rem}.nav .logo img{width:46px;height:46px}.menu-btn{font-size:2rem}.nav nav a{font-size:1.1rem}.hero{padding-top:118px}}
