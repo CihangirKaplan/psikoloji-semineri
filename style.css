@@ -292,3 +292,7 @@ svg.i{display:inline-block;vertical-align:-3px;margin-right:7px;flex:none}
 .event details.ev-more{background:none;box-shadow:none;padding:0;margin:16px 0 20px;border-top:1px solid #e3edf3}
 .event details.ev-more summary{padding:12px 0 4px;font-size:.95rem;color:var(--primary-2)}
 .event details.ev-more .checks{margin-top:8px;margin-bottom:0}
+.event details.ev-more summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700}
+.event details.ev-more summary::-webkit-details-marker{display:none}
+.event details.ev-more summary::after{content:"";flex:0 0 auto;width:9px;height:9px;border-right:2.5px solid var(--primary-2);border-bottom:2.5px solid var(--primary-2);transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.event details.ev-more[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
