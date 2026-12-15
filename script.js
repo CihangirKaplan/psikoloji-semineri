@@ -1,8 +1,8 @@
 // Güvenli öğe seçici: bir öğe sayfadan silinse bile diğer özellikler çalışmaya devam eder
 const $ = id => document.getElementById(id) || document.createElement('div');
 
-// Geri sayım: zirve 28 Aralık 2026, saat 09:30 (Türkiye saati)
-const target = new Date('2026-12-28T09:30:00+03:00');
+// Geri sayım: zirve 28 Aralık 2026, saat 09:00 (Türkiye saati)
+const target = new Date('2026-12-28T09:00:00+03:00');
 const pad = n => String(n).padStart(2, '0');
 function tick() {
   const diff = Math.max(0, target - new Date());
@@ -71,7 +71,7 @@ function toast(msg) { const t = document.createElement('div'); t.className = 'to
 // Takvime ekle (.ics dosyası indirir; saat belli olunca DTSTART/DTEND güncellenmeli)
 $('calBtn').onclick = () => {
   const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//TRAUM//Zirve//TR','BEGIN:VEVENT','UID:traum-2026@zirve',
-    'DTSTAMP:20261211T000000Z','DTSTART:20261228T063000Z',
+    'DTSTAMP:20261211T000000Z','DTSTART:20261228T060000Z',
     'SUMMARY:TRAUM Uluslararası Psikolojik Dayanıklılık Zirvesi',
     'DESCRIPTION:Dr. Tayyab Rashid - Acıdan Güce: Travma\\, Dayanıklılık ve İyileşme. ' + location.href,
     'LOCATION:Necmettin Erbakan Üniversitesi Ahmet Keleşoğlu Kütüphanesi\\, Konya','END:VEVENT','END:VCALENDAR'].join('\r\n');
