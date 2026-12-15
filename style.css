@@ -364,8 +364,9 @@ h2{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:70
 .event{border-top-width:4px;padding:28px 28px 24px}
 .event .ev-head{padding-bottom:14px;border-bottom:1px solid #e3edf3}
 .event .who{color:var(--primary-text);font-weight:700;margin-top:4px}
-.ev-time{display:block;margin-top:14px;padding:8px 12px;border-radius:10px;background:#eef6fa;color:var(--primary);font-size:.92rem}
+.ev-time{display:block;margin-top:0;padding:8px 12px;border-radius:10px;background:#eef6fa;color:var(--primary);font-size:.92rem}
 .ws{align-items:center;text-align:center;padding:24px 22px}
 .ws-no{display:inline-block;padding:3px 12px;border-radius:999px;background:#e3f5fa}
 .ws .who{justify-content:center;width:100%}
 @media (max-width:640px){.sub::before,.sub::after{flex-basis:28px}.sub{font-size:1.35rem}}
+.event > p:not(.who){margin-bottom:14px}
