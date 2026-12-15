@@ -411,3 +411,5 @@ h2{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:70
 .countdown small{display:block;margin-top:6px;font-size:.82rem;font-weight:600;opacity:.9}
 .countdown{gap:16px}
 .countdown div{background:rgba(255,255,255,.14);border-color:rgba(127,217,236,.45);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.cd-title{margin:34px 0 0;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.cd-title + .countdown{margin-top:12px}
