@@ -315,3 +315,9 @@ svg.i{display:inline-block;vertical-align:-3px;margin-right:7px;flex:none}
 
 /* Menü: sayfanın en başından itibaren sabit lacivert şerit (kaydırınca değişmez) */
 .nav,.nav.scrolled{background:#0d3863;padding:10px 0;box-shadow:0 2px 14px rgba(0,0,0,.18);backdrop-filter:none}
+.about-cards{gap:16px;margin-top:30px}
+.about-cards .card{padding:20px}
+.about-cards .ico{width:40px;height:40px;border-radius:11px;margin-bottom:12px}
+.about-cards .ico svg.i{width:20px;height:20px}
+.about-cards h3{font-size:1.05rem;margin-bottom:4px}
+.about-cards p{font-size:.88rem;line-height:1.5}
