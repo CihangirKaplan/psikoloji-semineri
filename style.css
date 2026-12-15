@@ -270,3 +270,13 @@ main:focus{outline:none}
 
 .timeline .now::before{background:var(--accent);border-color:var(--accent)}
 .timeline .now h4{color:var(--primary-2)}
+
+/* ---- Sade çizgi ikonlar (emoji yerine) ---- */
+svg.i{display:inline-block;vertical-align:-3px;margin-right:7px;flex:none}
+.meta div{display:inline-flex;align-items:center}
+.meta svg.i{color:var(--accent)}
+.chip{display:inline-flex;align-items:center}
+.chip svg.i{margin-right:6px}
+.cards .ico{width:52px;height:52px;border-radius:14px;background:#e3f5fa;color:var(--primary);display:grid;place-items:center;font-size:0;margin-bottom:16px}
+.cards .ico svg.i{margin:0}
+.footer .small svg.i{vertical-align:-2px;margin-right:6px}

@@ -6,7 +6,7 @@ const target = new Date('2026-12-28T09:00:00+03:00');
 const pad = n => String(n).padStart(2, '0');
 function tick() {
   const diff = Math.max(0, target - new Date());
-  if (!diff) { const c = $('countdown'); c.classList.add('done'); c.textContent = '🎉 Zirve başladı!'; return; }
+  if (!diff) { const c = $('countdown'); c.classList.add('done'); c.textContent = 'Zirve başladı!'; return; }
   $('cd-d').textContent = Math.floor(diff / 864e5);
   $('cd-h').textContent = pad(Math.floor(diff / 36e5) % 24);
   $('cd-m').textContent = pad(Math.floor(diff / 6e4) % 60);
@@ -47,12 +47,12 @@ document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click'
 const SEMINER_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfCEcNQeJf4pt8EFJ_voDMYNirOeZ7zB3pfBoVrqfdSzEcRmw/viewform';
 const RASHID_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdm2gMKc95mmQzkWDlatM5Sn1y6r-z79c-aDTSn2pjFEC0W2w/viewform';
 const ATOLYE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfkIvyllS5C8c5uZwzfQ57a9E6Dk0V3apQzVuTUrLzND8_B1A/viewform';
-[['heroSeminerLink', SEMINER_FORM_URL, '🎤 Seminere Hemen Kayıt ↗'], ['seminerLink', SEMINER_FORM_URL, '🎤 Seminer Kayıt Formu ↗'], ['rashidLink', RASHID_FORM_URL, '🛠️ 1. Oturum Kayıt Formu ↗'], ['atolyeLink', ATOLYE_FORM_URL, '🧩 Eş Zamanlı Oturumlar Kayıt Formu ↗']].forEach(([id, url, text]) => {
+[['heroSeminerLink', SEMINER_FORM_URL, 'Seminere Hemen Kayıt ↗'], ['seminerLink', SEMINER_FORM_URL, 'Seminer Kayıt Formu ↗'], ['rashidLink', RASHID_FORM_URL, '1. Oturum Kayıt Formu ↗'], ['atolyeLink', ATOLYE_FORM_URL, 'Eş Zamanlı Oturumlar Kayıt Formu ↗']].forEach(([id, url, text]) => {
   const a = $(id);
   if (/^https:\/\//.test(url)) {
     a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = text; a.removeAttribute('aria-disabled');
   } else {
-    a.addEventListener('click', e => { e.preventDefault(); toast('Kayıt formu çok yakında açılacak ⏳'); });
+    a.addEventListener('click', e => { e.preventDefault(); toast('Kayıt formu çok yakında açılacak.'); });
   }
 });
 
@@ -89,7 +89,7 @@ $('calBtn').onclick = () => {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([ics], {type: 'text/calendar'}));
   a.download = 'TRAUM-Zirve-2026.ics'; a.click();
-  toast('Takvim dosyası indirildi 📅');
+  toast('Takvim dosyası indirildi.');
 };
 
 // Paylaş
@@ -97,7 +97,7 @@ const shareText = 'TRAUM Uluslararası Psikolojik Dayanıklılık Zirvesi · 28 
 $('waBtn').href = 'https://wa.me/?text=' + encodeURIComponent(shareText + ' ' + location.href);
 $('shareBtn').onclick = async () => {
   if (navigator.share) { try { await navigator.share({title: 'TRAUM Zirve 2026', text: shareText, url: location.href}); } catch (e) {} }
-  else { try { await navigator.clipboard.writeText(location.href); toast('Bağlantı kopyalandı 🔗'); } catch (e) { prompt('Bağlantıyı kopyalayın:', location.href); } }
+  else { try { await navigator.clipboard.writeText(location.href); toast('Bağlantı kopyalandı.'); } catch (e) { prompt('Bağlantıyı kopyalayın:', location.href); } }
 };
 
 // Program: zirve günü saate göre o anki oturum vurgulanır; diğer zamanlarda ilk oturum vurgulu kalır
