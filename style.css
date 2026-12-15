@@ -267,3 +267,6 @@ details p{margin-top:10px;color:var(--muted)}
 main:focus{outline:none}
 .tab:focus-visible{outline:3px solid #fff;outline-offset:3px}
 [role="tabpanel"]:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:14px}
+
+.timeline .now::before{background:var(--accent);border-color:var(--accent)}
+.timeline .now h4{color:var(--primary-2)}
