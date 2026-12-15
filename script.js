@@ -23,7 +23,7 @@ $('menuBtn').onclick = () => menuAc(!menu.classList.contains('open'));
 menu.querySelectorAll('a').forEach(a => a.onclick = () => menuAc(false));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { menuAc(false); $('menuBtn').focus(); } });
 
-// Kayıt sekmeleri (Panel / Atölye)
+// Kayıt sekmeleri (Seminer / 1. Oturum / Eş Zamanlı Oturumlar)
 const tabs = [...document.querySelectorAll('.tab')];
 tabs.forEach((t, i) => {
   t.onclick = () => {
