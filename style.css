@@ -6,7 +6,7 @@
   --bg:#ffffff;
   --soft:#f3f6fb;
   --text:#1c2333;
-  --muted:#5b6478;
+  --muted:#4a5468;
   --radius:16px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -342,3 +342,12 @@ svg.i{display:inline-block;vertical-align:-3px;margin-right:7px;flex:none}
   .countdown div{flex:1;width:auto;padding:9px 0}
   .countdown b{font-size:1.4rem}
 }
+
+/* Yazı tipi iyileştirmeleri */
+h2{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.005em;line-height:1.15}
+.tag{font-size:.8rem}
+.ws-no{font-size:.8rem}
+.facts span{font-size:.92rem}
+.q small{font-size:.9rem}
+.small{font-size:.9rem;opacity:.8}
+.about-cards p{font-size:.92rem}
