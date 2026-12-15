@@ -18,13 +18,24 @@ tick(); setInterval(tick, 1000);
 const nav = $('nav');
 const menu = $('menu');
 
-$('menuBtn').onclick = () => menu.classList.toggle('open');
-menu.querySelectorAll('a').forEach(a => a.onclick = () => menu.classList.remove('open'));
+const menuAc = acik => { menu.classList.toggle('open', acik); $('menuBtn').setAttribute('aria-expanded', acik); $('menuBtn').setAttribute('aria-label', acik ? 'Menüyü kapat' : 'Menüyü aç'); };
+$('menuBtn').onclick = () => menuAc(!menu.classList.contains('open'));
+menu.querySelectorAll('a').forEach(a => a.onclick = () => menuAc(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { menuAc(false); $('menuBtn').focus(); } });
 
 // Kayıt sekmeleri (Panel / Atölye)
-document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
-  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === t));
-  document.querySelectorAll('.steps').forEach(s => s.hidden = s.dataset.panel !== t.dataset.tab);
+const tabs = [...document.querySelectorAll('.tab')];
+tabs.forEach((t, i) => {
+  t.onclick = () => {
+    tabs.forEach(x => { const on = x === t; x.classList.toggle('active', on); x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; });
+    document.querySelectorAll('[role="tabpanel"]').forEach(s => s.hidden = s.dataset.panel !== t.dataset.tab);
+  };
+  // Klavye: sağ/sol ok, Home, End ile sekmeler arasında gezinme
+  t.onkeydown = e => {
+    const j = {ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1}[e.key];
+    if (j === undefined) return;
+    e.preventDefault(); const n = tabs[(j + tabs.length) % tabs.length]; n.click(); n.focus();
+  };
 });
 
 // Etkinlik kartlarındaki düğmeler doğru sekmeyi açar

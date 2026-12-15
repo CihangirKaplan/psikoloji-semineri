@@ -11,22 +11,32 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0f3f70">
 <meta property="og:title" content="TRAUM Uluslararası Psikolojik Dayanıklılık Zirvesi">
-<meta property="og:description" content="28 Aralık 2026 · Konya · Dr. Tayyab Rashid ile “Acıdan Güce: Travma, Dayanıklılık ve İyileşme”">
-<meta property="og:image" content="https://cihangirkaplan.github.io/psikoloji-semineri/img/og.jpg">
+<meta property="og:description" content="28 Aralık 2026 · 09:00 · Konya · Dr. Tayyab Rashid ile “Acıdan Güce: Travma, Dayanıklılık ve İyileşme”">
+<meta property="og:image" content="https://cihangirkaplan.github.io/psikoloji-semineri/img/og.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TRAUM Zirve 2026 · 28 Aralık 2026 · 09:00 · NEÜ, Konya · Davetli konuşmacı Dr. Tayyab Rashid">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://cihangirkaplan.github.io/psikoloji-semineri/">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="TRAUM Zirve 2026">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TRAUM Uluslararası Psikolojik Dayanıklılık Zirvesi">
+<meta name="twitter:description" content="28 Aralık 2026 · 09:00 · Konya · Dr. Tayyab Rashid ile “Acıdan Güce: Travma, Dayanıklılık ve İyileşme”">
+<meta name="twitter:image" content="https://cihangirkaplan.github.io/psikoloji-semineri/img/og.jpg?v=2">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/traum-logo.png">
-<link rel="stylesheet" href="style.css?v=29">
+<link rel="stylesheet" href="style.css?v=30">
 </head>
 <body>
-<a href="#hakkinda" class="skip">İçeriğe geç</a>
+<a href="#main" class="skip">İçeriğe geç</a>
 <div class="progress" id="progress"></div>
 
 <header class="nav" id="nav">
   <div class="container nav-inner">
     <a href="#" class="logo"><img src="img/traum-logo.png" alt="NEÜ TRAUM logosu" width="42" height="42">TRAUM<span>Zirve 2026</span></a>
-    <button class="menu-btn" id="menuBtn" aria-label="Menüyü aç">☰</button>
-    <nav id="menu">
+    <button class="menu-btn" id="menuBtn" aria-label="Menüyü aç" aria-expanded="false" aria-controls="menu">☰</button>
+    <nav id="menu" aria-label="Ana menü">
       <a href="#hakkinda">Zirve</a>
       <a href="#konusmaci">Konuşmacı</a>
       <a href="#program">Program</a>
@@ -39,6 +49,7 @@
   </div>
 </header>
 
+<main id="main" tabindex="-1">
 <section class="hero">
   <div class="container hero-inner">
     <div class="hero-text">
@@ -60,7 +71,7 @@
         <button class="chip" id="shareBtn">🔗 Paylaş</button>
         <a class="chip" id="waBtn" target="_blank" rel="noopener">💬 WhatsApp'ta gönder</a>
       </div>
-      <div class="countdown" id="countdown" aria-label="Zirveye kalan süre">
+      <div class="countdown" id="countdown" role="timer" aria-label="Zirveye kalan süre">
         <div><b id="cd-d">0</b><small>Gün</small></div>
         <div><b id="cd-h">0</b><small>Saat</small></div>
         <div><b id="cd-m">0</b><small>Dakika</small></div>
@@ -117,12 +128,12 @@
     <h2>28 Aralık 2026</h2>
     <p class="notice">⏳ Zirve saat <strong>09:00</strong>'da başlar. Güncel duyurular için Instagram hesabımızı (<a href="https://www.instagram.com/neu_traum/" target="_blank" rel="noopener">@neu_traum</a>) takip edebilirsiniz.</p>
     <ol class="timeline">
-      <li><span class="time">09:00</span><div><h4>Kayıt ve karşılama</h4><p>Yaka kartlarının dağıtımı</p></div></li>
-      <li><span class="time">09:30</span><div><h4>Açılış konuşmaları</h4><p>Necmettin Erbakan Üniversitesi</p></div></li>
-      <li class="hl"><span class="time">10:00</span><div><h4>Acıdan Güce: Travma, Dayanıklılık ve İyileşme</h4><p>Dr. Tayyab Rashid</p></div></li>
-      <li><span class="time">11:30 – 13:30</span><div><h4>Öğle arası</h4></div></li>
-      <li class="hl2"><span class="time">13:30 – 14:30</span><div><h4>Psi-Lab Dayanıklılık Atölyeleri · 1. Oturum</h4><p>Ücretli · ayrı kayıt</p></div></li>
-      <li class="hl2"><span class="time">15:00 – 16:00</span><div><h4>Psi-Lab Dayanıklılık Atölyeleri · Eş-Zamanlı Oturumlar</h4><p>Ücretli · ayrı kayıt · aynı saatte başlar, yalnızca birine katılabilirsiniz</p></div></li>
+      <li><span class="time">09:00</span><div><h3>Kayıt ve karşılama</h3><p>Yaka kartlarının dağıtımı</p></div></li>
+      <li><span class="time">09:30</span><div><h3>Açılış konuşmaları</h3><p>Necmettin Erbakan Üniversitesi</p></div></li>
+      <li class="hl"><span class="time">10:00</span><div><h3>Acıdan Güce: Travma, Dayanıklılık ve İyileşme</h3><p>Dr. Tayyab Rashid</p></div></li>
+      <li><span class="time">11:30 – 13:30</span><div><h3>Öğle arası</h3></div></li>
+      <li class="hl2"><span class="time">13:30 – 14:30</span><div><h3>Psi-Lab Dayanıklılık Atölyeleri · 1. Oturum</h3><p>Ücretli · ayrı kayıt</p></div></li>
+      <li class="hl2"><span class="time">15:00 – 16:00</span><div><h3>Psi-Lab Dayanıklılık Atölyeleri · Eş-Zamanlı Oturumlar</h3><p>Ücretli · ayrı kayıt · aynı saatte başlar, yalnızca birine katılabilirsiniz</p></div></li>
     </ol>
   </div>
 </section>
@@ -197,33 +208,39 @@
     <h2>Adım adım kayıt</h2>
     <p class="reg-lead">Kayıtlar <strong>online kayıt formları</strong> üzerinden alınır. Belgeniz kontrol edilip kaydınız onaylanınca e-postanıza <strong>kayıt kodunuz</strong> gönderilir.</p>
 
-    <div class="tabs" role="tablist">
-      <button class="tab active" data-tab="panel" role="tab">🎤 Seminer ve Panel · Ücretsiz</button>
-      <button class="tab" data-tab="rashid" role="tab">🛠️ 1. Oturum · Ücretli</button>
-      <button class="tab" data-tab="atolye" role="tab">🧩 Eş Zamanlı Oturumlar · Ücretli</button>
+    <div class="tabs" role="tablist" aria-label="Kayıt türü">
+      <button class="tab active" data-tab="panel" role="tab" id="tab-panel" aria-selected="true" aria-controls="panel-panel" tabindex="0">🎤 Seminer ve Panel · Ücretsiz</button>
+      <button class="tab" data-tab="rashid" role="tab" id="tab-rashid" aria-selected="false" aria-controls="panel-rashid" tabindex="-1">🛠️ 1. Oturum · Ücretli</button>
+      <button class="tab" data-tab="atolye" role="tab" id="tab-atolye" aria-selected="false" aria-controls="panel-atolye" tabindex="-1">🧩 Eş Zamanlı Oturumlar · Ücretli</button>
     </div>
 
-    <ol class="steps" data-panel="panel">
-      <li><b>1</b><div><h4>Belgenizi hazırlayın</h4><p>Formun başında <strong>öğrenci</strong> mi <strong>mezun</strong> mu olduğunuzu seçersiniz. Öğrenciyseniz e-Devlet'ten <strong>barkodlu Öğrenci Belgesi</strong>, mezunsanız <strong>barkodlu Mezun Belgesi</strong> indirin. Belge olmadan başvuru tamamlanamaz.</p></div></li>
-      <li><b>2</b><div><h4>Seminer kayıt formunu doldurun</h4><p>Bilgilerinizi girin ve <strong>belgenizi yükleyin</strong>. Dosya yüklemek için Google hesabınızla giriş yapmanız istenir.</p></div></li>
-      <li><b>3</b><div><h4>Onayı bekleyin</h4><p>Belgeniz ekibimiz tarafından kontrol edilir. Onaylanınca e-postanıza <strong>kayıt kodu</strong> gelir. Gelmezse spam klasörünü kontrol edin. ✅</p></div></li>
-      <li><b>4</b><div><h4>Etkinlik günü</h4><p>Girişte <strong>kimliğinizi</strong> gösterin.</p></div></li>
+    <div data-panel="panel" id="panel-panel" role="tabpanel" aria-labelledby="tab-panel" tabindex="0">
+    <ol class="steps">
+      <li><b>1</b><div><h3>Belgenizi hazırlayın</h3><p>Formun başında <strong>öğrenci</strong> mi <strong>mezun</strong> mu olduğunuzu seçersiniz. Öğrenciyseniz e-Devlet'ten <strong>barkodlu Öğrenci Belgesi</strong>, mezunsanız <strong>barkodlu Mezun Belgesi</strong> indirin. Belge olmadan başvuru tamamlanamaz.</p></div></li>
+      <li><b>2</b><div><h3>Seminer kayıt formunu doldurun</h3><p>Bilgilerinizi girin ve <strong>belgenizi yükleyin</strong>. Dosya yüklemek için Google hesabınızla giriş yapmanız istenir.</p></div></li>
+      <li><b>3</b><div><h3>Onayı bekleyin</h3><p>Belgeniz ekibimiz tarafından kontrol edilir. Onaylanınca e-postanıza <strong>kayıt kodu</strong> gelir. Gelmezse spam klasörünü kontrol edin. ✅</p></div></li>
+      <li><b>4</b><div><h3>Etkinlik günü</h3><p>Girişte <strong>kimliğinizi</strong> gösterin.</p></div></li>
     </ol>
+    </div>
 
-    <ol class="steps" data-panel="rashid" hidden>
-      <li><b>1</b><div><h4>Ücreti ödeyin</h4><p>Formda yazan <strong>IBAN'a</strong> ücreti havale veya EFT ile gönderin. Açıklamaya <strong>adınızı soyadınızı ve atölye adını</strong> yazın.</p></div></li>
-      <li><b>2</b><div><h4>Belgelerinizi hazırlayın</h4><p>Bankadan <strong>dekontu</strong>, e-Devlet'ten öğrenciyseniz <strong>Öğrenci Belgesi</strong>, mezunsanız <strong>Mezun Belgesi</strong>ni indirin.</p></div></li>
-      <li><b>3</b><div><h4>Formu doldurun</h4><p>Öğrenci/mezun seçiminizi yapın, bilgilerinizi girin, <strong>belgenizi ve dekontu yükleyin</strong>. Dosya yüklemek için Google hesabınızla giriş yapmanız istenir.</p></div></li>
-      <li><b>4</b><div><h4>Onayı bekleyin</h4><p>Ödemeniz ve belgeniz kontrol edilir. Onaylanınca <strong>onay e-postası</strong> gelir. Bir sorun varsa sebebi e-postayla bildirilir.</p></div></li>
+    <div data-panel="rashid" id="panel-rashid" role="tabpanel" aria-labelledby="tab-rashid" tabindex="0" hidden>
+    <ol class="steps">
+      <li><b>1</b><div><h3>Ücreti ödeyin</h3><p>Formda yazan <strong>IBAN'a</strong> ücreti havale veya EFT ile gönderin. Açıklamaya <strong>adınızı soyadınızı ve atölye adını</strong> yazın.</p></div></li>
+      <li><b>2</b><div><h3>Belgelerinizi hazırlayın</h3><p>Bankadan <strong>dekontu</strong>, e-Devlet'ten öğrenciyseniz <strong>Öğrenci Belgesi</strong>, mezunsanız <strong>Mezun Belgesi</strong>ni indirin.</p></div></li>
+      <li><b>3</b><div><h3>Formu doldurun</h3><p>Öğrenci/mezun seçiminizi yapın, bilgilerinizi girin, <strong>belgenizi ve dekontu yükleyin</strong>. Dosya yüklemek için Google hesabınızla giriş yapmanız istenir.</p></div></li>
+      <li><b>4</b><div><h3>Onayı bekleyin</h3><p>Ödemeniz ve belgeniz kontrol edilir. Onaylanınca <strong>onay e-postası</strong> gelir. Bir sorun varsa sebebi e-postayla bildirilir.</p></div></li>
     </ol>
+    </div>
 
-    <ol class="steps" data-panel="atolye" hidden>
-      <li><b>1</b><div><h4>Atölyenizi seçin</h4><p>Atölyeler <strong>aynı saatte</strong> başladığı için <strong>yalnızca birini</strong> seçebilirsiniz. Dolan atölye formdan otomatik kalkar.</p></div></li>
-      <li><b>2</b><div><h4>Ücreti ödeyin</h4><p>Formda yazan <strong>IBAN'a</strong> ücreti havale veya EFT ile gönderin. Açıklamaya <strong>adınızı soyadınızı ve atölye adını</strong> yazın.</p></div></li>
-      <li><b>3</b><div><h4>Belgelerinizi hazırlayın</h4><p>Bankadan <strong>dekontu</strong>, e-Devlet'ten öğrenciyseniz <strong>Öğrenci Belgesi</strong>, mezunsanız <strong>Mezun Belgesi</strong>ni indirin.</p></div></li>
-      <li><b>4</b><div><h4>Formu doldurun</h4><p>Öğrenci/mezun seçiminizi yapın, bilgilerinizi girin, <strong>belgenizi ve dekontu yükleyin</strong>. Dosya yüklemek için Google hesabınızla giriş yapmanız istenir.</p></div></li>
-      <li><b>5</b><div><h4>Onayı bekleyin</h4><p>Ödemeniz ve belgeniz kontrol edilir. Onaylanınca <strong>onay e-postası</strong> gelir. Bir sorun varsa sebebi e-postayla bildirilir.</p></div></li>
+    <div data-panel="atolye" id="panel-atolye" role="tabpanel" aria-labelledby="tab-atolye" tabindex="0" hidden>
+    <ol class="steps">
+      <li><b>1</b><div><h3>Atölyenizi seçin</h3><p>Atölyeler <strong>aynı saatte</strong> başladığı için <strong>yalnızca birini</strong> seçebilirsiniz. Dolan atölye formdan otomatik kalkar.</p></div></li>
+      <li><b>2</b><div><h3>Ücreti ödeyin</h3><p>Formda yazan <strong>IBAN'a</strong> ücreti havale veya EFT ile gönderin. Açıklamaya <strong>adınızı soyadınızı ve atölye adını</strong> yazın.</p></div></li>
+      <li><b>3</b><div><h3>Belgelerinizi hazırlayın</h3><p>Bankadan <strong>dekontu</strong>, e-Devlet'ten öğrenciyseniz <strong>Öğrenci Belgesi</strong>, mezunsanız <strong>Mezun Belgesi</strong>ni indirin.</p></div></li>
+      <li><b>4</b><div><h3>Formu doldurun</h3><p>Öğrenci/mezun seçiminizi yapın, bilgilerinizi girin, <strong>belgenizi ve dekontu yükleyin</strong>. Dosya yüklemek için Google hesabınızla giriş yapmanız istenir.</p></div></li>
+      <li><b>5</b><div><h3>Onayı bekleyin</h3><p>Ödemeniz ve belgeniz kontrol edilir. Onaylanınca <strong>onay e-postası</strong> gelir. Bir sorun varsa sebebi e-postayla bildirilir.</p></div></li>
     </ol>
+    </div>
 
     <div class="reg-cta">
       <a href="#" class="btn" id="seminerLink" aria-disabled="true">🎤 Seminer Kayıt Formu · Çok Yakında</a>
@@ -269,6 +286,7 @@
     <a href="https://www.instagram.com/neu_traum/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@neu_traum</a>
   </div>
 </section>
+</main>
 
 <footer class="footer">
   <div class="container foot-grid">
@@ -278,11 +296,11 @@
       <p class="small">📅 28 Aralık 2026<br>📍 NEÜ Ahmet Keleşoğlu Kütüphanesi, Konya</p>
     </div>
     <div>
-      <h4>Hızlı erişim</h4>
+      <h3>Hızlı erişim</h3>
       <a href="#konusmaci">Konuşmacı</a><a href="#katilim">Katılım şartları</a><a href="#kayit">Adım adım kayıt</a><a href="#ulasim">Ulaşım</a><a href="#sss">SSS</a>
     </div>
     <div>
-      <h4>İletişim</h4>
+      <h3>İletişim</h3>
       <a href="#iletisim-bolumu">Bize ulaşın</a>
       <p class="small">Başvuru ve etkinlik soruları için.</p>
       <a href="#kayit" class="btn btn-sm">Kayıt Ol</a>
@@ -291,12 +309,12 @@
   <p class="copy">© 2026 TRAUM Uluslararası Psikolojik Dayanıklılık Zirvesi</p>
 </footer>
 
-<div class="mobile-cta" id="mobileCta">
+<aside class="mobile-cta" id="mobileCta" aria-label="Hızlı kayıt">
   <div><b>28 Aralık · Konya</b><small>Seminer ve panel ücretsiz</small></div>
   <a href="#kayit" class="btn btn-sm">Kayıt Ol</a>
-</div>
+</aside>
 <button class="to-top" id="toTop" aria-label="Yukarı çık">↑</button>
 
-<script src="script.js?v=21"></script>
+<script src="script.js?v=22"></script>
 </body>
 </html>
