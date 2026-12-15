@@ -386,3 +386,4 @@ h2{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:70
 
 /* ---- Üst menü şeridi: daha geniş ve okunaklı ---- */
 .nav,.nav.scrolled{padding:16px 0}
+.nav .logo img{width:52px;height:52px}
