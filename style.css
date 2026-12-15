@@ -369,3 +369,10 @@ h2{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:70
 .ws-no{display:inline-block;padding:3px 12px;border-radius:999px;background:#e3f5fa}
 .ws .who{justify-content:center;width:100%}
 @media (max-width:640px){.sub::before,.sub::after{flex-basis:28px}.sub{font-size:1.35rem}}
+
+/* Konuşmacı: öne çıkan başarılar */
+.facts-title{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--primary-text);margin:28px 0 -12px}
+.facts li{display:flex;flex-direction:column;gap:4px}
+.facts small{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--primary-text)}
+.facts b{font-size:1.25rem;line-height:1.25}
+.facts span{line-height:1.45}
