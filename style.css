@@ -400,3 +400,4 @@ h2{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:70
 @media (min-width:861px) and (max-width:1199px){.nav nav{gap:18px}.nav nav a{font-size:.95rem}.nav .logo{font-size:1.6rem}.nav .logo img{width:46px;height:46px}.nav nav a.btn{padding:9px 18px}}
 .nav .logo span{color:#fff}
 .nav .logo span{font-size:1.1rem;font-weight:700}
+.nav .logo span{letter-spacing:.08em}
