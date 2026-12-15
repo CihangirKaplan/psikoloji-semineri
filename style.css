@@ -301,3 +301,8 @@ svg.i{display:inline-block;vertical-align:-3px;margin-right:7px;flex:none}
 .event details.ev-more summary::after{border-color:var(--primary-text)}
 .event h3+p{margin-top:10px}
 .events.three .event>p:not(.who){flex:1 1 auto}
+
+/* ---- Giriş başlığı: tek font, tek boyut ---- */
+.hero h1{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-size:clamp(2.3rem,4.4vw,3.7rem);font-weight:700;line-height:1.1;letter-spacing:-.005em;max-width:15ch;margin-top:6px}
+.hero h1 .brand{display:inline;font-size:inherit;font-weight:inherit;margin:0;opacity:1;color:var(--accent)}
+.hero-text .eyebrow{margin-top:10px}
