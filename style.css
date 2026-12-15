@@ -321,3 +321,14 @@ svg.i{display:inline-block;vertical-align:-3px;margin-right:7px;flex:none}
 .about-cards .ico svg.i{width:20px;height:20px}
 .about-cards h3{font-size:1.05rem;margin-bottom:4px}
 .about-cards p{font-size:.88rem;line-height:1.5}
+
+/* Psi-Lab atölye kartları */
+.ws-intro-psi{color:#465061}
+.ws-grid{counter-reset:ws}
+.ws{counter-increment:ws;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.ws::after{content:counter(ws,decimal-leading-zero);position:absolute;top:8px;right:18px;font-size:3.6rem;font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--primary);opacity:.07;pointer-events:none}
+.ws:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(15,63,112,.15)}
+.ws h4{margin:10px 0 18px;padding-right:34px}
+.ws .who{margin:auto 0 0;padding-top:14px;border-top:1px solid #e3edf3;display:flex;align-items:center;gap:9px}
+.ws .who::before{content:"";flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4 4-7 8-7s8 3 8 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4 4-7 8-7s8 3 8 7'/%3E%3C/svg%3E") center/contain no-repeat}
+@media (prefers-reduced-motion:reduce){.ws:hover{transform:none}}
