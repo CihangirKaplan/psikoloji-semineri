@@ -390,3 +390,4 @@ h2{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:70
 .nav .logo{font-family:"Playfair Display",Georgia,serif;font-weight:700;letter-spacing:.02em}
 .nav .logo{font-size:1.9rem;gap:12px}
 .nav .logo span{color:#9fe6f6}
+.nav .logo span{font-family:Inter,system-ui,sans-serif;font-size:.95rem;font-weight:600;letter-spacing:.12em;margin-left:4px}
