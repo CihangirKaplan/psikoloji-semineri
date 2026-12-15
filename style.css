@@ -280,3 +280,11 @@ svg.i{display:inline-block;vertical-align:-3px;margin-right:7px;flex:none}
 .cards .ico{width:52px;height:52px;border-radius:14px;background:#e3f5fa;color:var(--primary);display:grid;place-items:center;font-size:0;margin-bottom:16px}
 .cards .ico svg.i{margin:0}
 .footer .small svg.i{vertical-align:-2px;margin-right:6px}
+
+/* Giriş: fotoğraf sol sütunun boyuna uzar, üstte/altta boşluk kalmaz (yalnızca geniş ekran) */
+@media (min-width:861px){
+  .hero-inner{align-items:stretch}
+  .hero-photo{display:flex}
+  .hero-photo img{aspect-ratio:auto;height:100%;min-height:520px;object-position:center 20%}
+}
+@media (min-width:861px) and (max-width:1100px){.nav .logo span{display:none}}
