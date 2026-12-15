@@ -383,3 +383,6 @@ h2{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:70
 .sub::before,.sub::after{content:none}
 .ws-intro{margin-left:0;margin-right:0;text-align:left}
 @media (max-width:640px){.sub{font-size:1.2rem}}
+
+/* ---- Üst menü şeridi: daha geniş ve okunaklı ---- */
+.nav,.nav.scrolled{padding:16px 0}
