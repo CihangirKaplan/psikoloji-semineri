@@ -377,3 +377,9 @@ h2{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:70
 .facts small{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--primary-text)}
 .facts b{font-size:1.25rem;line-height:1.25}
 .facts span{line-height:1.45}
+
+/* Etkinlikler alt başlıkları: sola hizalı */
+.sub{display:block;text-align:left;font-family:inherit;font-size:1.25rem}
+.sub::before,.sub::after{content:none}
+.ws-intro{margin-left:0;margin-right:0;text-align:left}
+@media (max-width:640px){.sub{font-size:1.2rem}}
