@@ -300,3 +300,4 @@ svg.i{display:inline-block;vertical-align:-3px;margin-right:7px;flex:none}
 .event details.ev-more summary{color:var(--primary-text)}
 .event details.ev-more summary::after{border-color:var(--primary-text)}
 .event h3+p{margin-top:10px}
+.events.three .event>p:not(.who){flex:1 1 auto}
