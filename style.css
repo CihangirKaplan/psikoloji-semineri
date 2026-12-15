@@ -416,3 +416,4 @@ h2{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:70
 @media (max-width:860px){.countdown div{width:96px}.countdown b{font-size:2.4rem}}
 @media (max-width:640px){.countdown{gap:8px}.countdown div{flex:1;width:auto;padding:14px 0;border-radius:14px}.countdown b{font-size:2rem}.countdown small{font-size:.7rem;letter-spacing:.04em}.cd-title{margin-top:24px}}
 .cd-title:has(+ .countdown.done){display:none}
+.hero-inner > *{min-width:0}
