@@ -42,6 +42,26 @@ tabs.forEach((t, i) => {
 document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () =>
   (document.querySelector('.tab[data-tab="' + b.dataset.goto + '"]') || {click(){}}).click()));
 
+// Psi-Lab atölye kartları: karta tıklayınca ayrıntı penceresi açılır
+const wsDlg = $('wsDialog'), wsBody = $('wsDlgBody');
+if (wsDlg.showModal) {
+  const wsAc = kart => {
+    wsBody.textContent = '';
+    const no = kart.querySelector('.ws-no').cloneNode(true);
+    const h = document.createElement('h3'); h.id = 'wsDlgTitle'; h.textContent = kart.querySelector('h4').textContent;
+    const who = kart.querySelector('.who').cloneNode(true);
+    const det = kart.querySelector('.ws-detail').cloneNode(true); det.hidden = false;
+    wsBody.append(no, h, who, det);
+    wsDlg.scrollTop = 0; wsDlg.showModal(); document.documentElement.classList.add('modal-open');
+  };
+  document.querySelectorAll('.ws').forEach(k => k.addEventListener('click', () => wsAc(k)));
+  const wsKapat = () => { if (wsDlg.open) wsDlg.close(); };
+  wsDlg.addEventListener('close', () => document.documentElement.classList.remove('modal-open'));
+  wsDlg.querySelector('.ws-close').onclick = wsKapat;
+  wsDlg.querySelector('.btn').addEventListener('click', wsKapat);
+  wsDlg.addEventListener('click', e => { if (e.target === wsDlg) wsKapat(); }); // boşluğa tıklayınca kapanır
+}
+
 // Kayıt formu linkleri: Google Form linkleri belli olunca aşağıya yazın, düğmeler otomatik aktifleşir
 // Yeni kurulumdan ("linkleriGoster") çıkan 3 viewform linkini buraya yazın
 const SEMINER_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfCEcNQeJf4pt8EFJ_voDMYNirOeZ7zB3pfBoVrqfdSzEcRmw/viewform';
