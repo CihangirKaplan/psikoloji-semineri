@@ -439,3 +439,4 @@ h2{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:70
 html.modal-open{overflow:hidden}
 #hakkinda h2{font-size:clamp(1.55rem,2.8vw,2.05rem)}
 .intro + .intro{margin-top:14px}
+#katilim .eyebrow{font-size:1.05rem;letter-spacing:.12em;margin-bottom:12px}
