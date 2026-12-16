@@ -23,7 +23,7 @@ $('menuBtn').onclick = () => menuAc(!menu.classList.contains('open'));
 menu.querySelectorAll('a').forEach(a => a.onclick = () => menuAc(false));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { menuAc(false); $('menuBtn').focus(); } });
 
-// Kayıt sekmeleri (Seminer / Dr. Tayyab Rashid Atölyesi / Eş Zamanlı Psi-Lab Atölyeleri)
+// Kayıt sekmeleri (Seminer / Ustalık Sınıfı / Eş Zamanlı Psi-Lab Atölyeleri)
 const tabs = [...document.querySelectorAll('.tab')];
 tabs.forEach((t, i) => {
   t.onclick = () => {
@@ -67,7 +67,7 @@ if (wsDlg.showModal) {
 const SEMINER_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfCEcNQeJf4pt8EFJ_voDMYNirOeZ7zB3pfBoVrqfdSzEcRmw/viewform';
 const RASHID_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdm2gMKc95mmQzkWDlatM5Sn1y6r-z79c-aDTSn2pjFEC0W2w/viewform';
 const ATOLYE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfkIvyllS5C8c5uZwzfQ57a9E6Dk0V3apQzVuTUrLzND8_B1A/viewform';
-[['heroSeminerLink', SEMINER_FORM_URL, 'Seminere Hemen Kayıt ↗'], ['seminerLink', SEMINER_FORM_URL, 'Seminer Kayıt Formu ↗'], ['rashidLink', RASHID_FORM_URL, 'Dr. Tayyab Rashid Atölyesi Kayıt Formu ↗'], ['atolyeLink', ATOLYE_FORM_URL, 'Eş Zamanlı Psi-Lab Atölyeleri Kayıt Formu ↗']].forEach(([id, url, text]) => {
+[['heroSeminerLink', SEMINER_FORM_URL, 'Seminere Hemen Kayıt ↗'], ['seminerLink', SEMINER_FORM_URL, 'Seminer Kayıt Formu ↗'], ['rashidLink', RASHID_FORM_URL, 'Ustalık Sınıfı Kayıt Formu ↗'], ['atolyeLink', ATOLYE_FORM_URL, 'Eş Zamanlı Psi-Lab Atölyeleri Kayıt Formu ↗']].forEach(([id, url, text]) => {
   const a = $(id);
   if (/^https:\/\//.test(url)) {
     a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = text; a.removeAttribute('aria-disabled');
