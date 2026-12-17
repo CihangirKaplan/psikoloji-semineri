@@ -456,4 +456,7 @@ html.modal-open{overflow:hidden}
 .desen>.container{position:relative;z-index:1}
 .desen::before{content:"";position:absolute;width:440px;height:440px;right:-110px;top:50%;transform:translateY(-50%) rotate(8deg);background:url("img/zirve-simge.png") center/contain no-repeat;opacity:.06;pointer-events:none}
 .desen.sol-alt::before{right:auto;left:-130px;top:auto;bottom:-110px;transform:rotate(-8deg)}
+.desen.koyu::before{background-image:url("img/zirve-simge-acik.png");opacity:.07}
+.desen.hero-desen::before{width:560px;height:560px;right:-170px;top:auto;bottom:-170px;transform:rotate(8deg)}
+.desen.ust::before{top:-90px;transform:rotate(8deg)}
 @media (max-width:860px){.desen::before{width:280px;height:280px;right:-90px}.desen.sol-alt::before{left:-90px;bottom:-80px}}
