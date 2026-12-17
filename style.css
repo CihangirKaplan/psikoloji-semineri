@@ -450,3 +450,10 @@ html.modal-open{overflow:hidden}
 
 /* Bölüm başlıklarında zirve logosunun yıldızı */
 .section .eyebrow::before{content:"";display:inline-block;width:13px;height:13px;margin-right:9px;vertical-align:-1px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23C49C34' d='M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* Arka planda silik zirve simgesi */
+.desen{position:relative;overflow:hidden}
+.desen>.container{position:relative;z-index:1}
+.desen::before{content:"";position:absolute;width:440px;height:440px;right:-110px;top:50%;transform:translateY(-50%) rotate(8deg);background:url("img/zirve-simge.png") center/contain no-repeat;opacity:.06;pointer-events:none}
+.desen.sol::before{right:auto;left:-120px;transform:translateY(-50%) rotate(-8deg)}
+@media (max-width:860px){.desen::before{width:280px;height:280px;right:-90px}.desen.sol::before{left:-90px}}
