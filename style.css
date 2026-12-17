@@ -212,7 +212,11 @@ details p{margin-top:10px;color:var(--muted)}
 .logo img{width:42px;height:42px;border-radius:50%;background:#fff;padding:2px}
 .footer .logo{justify-content:flex-start}
 .footer .logo img{width:64px;height:64px;padding:3px}
-.foot-zirve{display:block;width:240px;max-width:100%;height:auto;margin-top:22px}
+.foot-logos{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:22px 48px;width:min(1140px,92%);margin:40px auto 0;padding-top:30px;border-top:1px solid rgba(255,255,255,.1)}
+.foot-logos img{height:84px;width:auto}
+.foot-logos img.yuvarlak{width:84px;border-radius:50%;background:#fff;padding:4px}
+.foot-logos img.zirve{height:92px}
+@media (max-width:600px){.foot-logos{gap:18px 26px}.foot-logos img{height:64px}.foot-logos img.yuvarlak{width:64px}.foot-logos img.zirve{height:72px}}
 .hero-logo{width:110px;height:110px;border-radius:50%;background:#fff;padding:4px;box-shadow:0 10px 30px rgba(0,0,0,.25);margin-bottom:18px}
 @media (max-width:860px){.hero-logo{width:80px;height:80px}}
 
