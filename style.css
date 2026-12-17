@@ -447,3 +447,6 @@ html.modal-open{overflow:hidden}
 .intro + .intro{margin-top:14px}
 #katilim .eyebrow{font-size:1.3rem;letter-spacing:.12em;margin-bottom:16px}
 #hakkinda .eyebrow{font-size:1.3rem;letter-spacing:.12em;margin-bottom:16px}
+
+/* Bölüm başlıklarında zirve logosunun yıldızı */
+.section .eyebrow::before{content:"";display:inline-block;width:13px;height:13px;margin-right:9px;vertical-align:-1px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23C49C34' d='M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z'/%3E%3C/svg%3E") center/contain no-repeat}
