@@ -142,24 +142,3 @@ $('shareBtn').onclick = async () => {
   setInterval(guncelle, 60000);
 })();
 
-// Etkinlik kartları: başlık ve açıklama yükseklikleri eşitlenir, böylece ayraç çizgileri ve düğmeler hizalı durur.
-// Bir kart açılınca yalnızca o kart uzar.
-(function () {
-  const kartlar = document.querySelector('.events.three');
-  if (!kartlar) return;
-  function esitle() {
-    const parcalar = [['.ev-head'], ['.event > p']];
-    parcalar.forEach(function (p) {
-      const liste = kartlar.querySelectorAll(p[0]);
-      liste.forEach(function (e) { e.style.minHeight = ''; });
-      if (window.innerWidth < 981) return;
-      let en = 0;
-      liste.forEach(function (e) { en = Math.max(en, e.offsetHeight); });
-      liste.forEach(function (e) { e.style.minHeight = en + 'px'; });
-    });
-  }
-  esitle();
-  window.addEventListener('load', esitle);
-  window.addEventListener('resize', esitle);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(esitle);
-})();
