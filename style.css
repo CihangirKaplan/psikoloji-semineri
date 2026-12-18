@@ -457,3 +457,6 @@ html.modal-open{overflow:hidden}
 .desen::before{content:"";position:absolute;width:440px;height:440px;right:-110px;top:50%;transform:translateY(-50%) rotate(8deg);background:url("img/zirve-simge.png") center/contain no-repeat;opacity:.06;pointer-events:none}
 .desen.sol-alt::before{right:auto;left:-130px;top:auto;bottom:-110px;transform:rotate(-8deg)}
 @media (max-width:860px){.desen::before{width:280px;height:280px;right:-90px}.desen.sol-alt::before{left:-90px;bottom:-80px}}
+
+/* Ustalık sınıfı alt başlığı */
+.event .ev-sub{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:1.02rem;line-height:1.4;color:var(--primary);margin:2px 0 8px}
