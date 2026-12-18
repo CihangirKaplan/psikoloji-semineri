@@ -45,20 +45,35 @@ document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click'
 // Psi-Lab atölye kartları: karta tıklayınca ayrıntı penceresi açılır
 const wsDlg = $('wsDialog'), wsBody = $('wsDlgBody');
 if (wsDlg.showModal) {
-  const wsAc = kart => {
+  const wsDlgBtn = wsDlg.querySelector('.btn');
+  const wsGoster = (parcalar, goto, yazi) => {
     wsBody.textContent = '';
+    wsBody.append(...parcalar);
+    wsDlgBtn.dataset.goto = goto; wsDlgBtn.textContent = yazi;
+    wsDlg.scrollTop = 0; wsDlg.showModal(); document.documentElement.classList.add('modal-open');
+  };
+  const wsAc = kart => {
     const no = kart.querySelector('.ws-no').cloneNode(true);
     const h = document.createElement('h3'); h.id = 'wsDlgTitle'; h.textContent = kart.querySelector('h4').textContent;
     const who = kart.querySelector('.who').cloneNode(true);
     const det = kart.querySelector('.ws-detail').cloneNode(true); det.hidden = false;
-    wsBody.append(no, h, who, det);
-    wsDlg.scrollTop = 0; wsDlg.showModal(); document.documentElement.classList.add('modal-open');
+    wsGoster([no, h, who, det], 'atolye', 'Eş Zamanlı Psi-Lab Atölyeleri Kaydı');
   };
   document.querySelectorAll('.ws').forEach(k => k.addEventListener('click', () => wsAc(k)));
+  // Ustalık sınıfı: "Ustalık sınıfı hakkında" düğmesi aynı pencereyi açar
+  document.querySelectorAll('.ev-about-btn').forEach(b => b.addEventListener('click', () => {
+    const kart = b.closest('.event');
+    const no = document.createElement('span'); no.className = 'ws-no'; no.textContent = 'Ustalık Sınıfı · 13:30 – 14:45';
+    const h = document.createElement('h3'); h.id = 'wsDlgTitle'; h.textContent = kart.querySelector('h3').textContent;
+    const alt = document.createElement('p'); alt.className = 'ev-sub-dlg'; alt.textContent = kart.querySelector('.ev-sub').textContent;
+    const who = kart.querySelector('.who').cloneNode(true);
+    const det = kart.querySelector('.ev-about-detail').cloneNode(true); det.hidden = false;
+    wsGoster([no, h, alt, who, det], 'rashid', 'Dr. Tayyab Rashid ile Ustalık Sınıfı (Master Class) Kaydı');
+  }));
   const wsKapat = () => { if (wsDlg.open) wsDlg.close(); };
   wsDlg.addEventListener('close', () => document.documentElement.classList.remove('modal-open'));
   wsDlg.querySelector('.ws-close').onclick = wsKapat;
-  wsDlg.querySelector('.btn').addEventListener('click', wsKapat);
+  wsDlgBtn.addEventListener('click', wsKapat);
   wsDlg.addEventListener('click', e => { if (e.target === wsDlg) wsKapat(); }); // boşluğa tıklayınca kapanır
 }
 
