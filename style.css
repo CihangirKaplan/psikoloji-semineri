@@ -308,7 +308,8 @@ svg.i{display:inline-block;vertical-align:-3px;margin-right:7px;flex:none}
 .event details.ev-more summary::after{border-color:var(--primary-text)}
 .event h3+p{margin-top:10px}
 @media (min-width:981px){
-.events.three{align-items:start}
+.events.three{align-items:stretch}
+.events.three .event details.ev-more{margin-top:auto}
 .events.three .event .btn{margin-top:0}
 }
 
