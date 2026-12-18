@@ -460,3 +460,9 @@ html.modal-open{overflow:hidden}
 
 /* Ustalık sınıfı alt başlığı */
 .event .ev-sub{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:1.02rem;line-height:1.4;color:var(--primary);margin:2px 0 8px}
+.event details.ev-about{margin-top:-8px}
+.event details.ev-about p{font-size:.93rem;margin-top:8px}
+.ev-en{margin-top:14px;padding:12px 14px;background:#f3f8fb;border-left:3px solid var(--accent);border-radius:8px}
+.ev-en p{margin-top:6px!important}
+.ev-en .ev-en-title{margin-top:0!important;color:var(--primary)}
+.ev-en .ev-en-title strong{display:inline-block;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--primary-2)}
