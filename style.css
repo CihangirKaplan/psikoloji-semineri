@@ -470,3 +470,9 @@ html.modal-open{overflow:hidden}
 .ev-en p{margin-top:6px!important}
 .ev-en .ev-en-title{margin-top:0!important;color:var(--primary)}
 .ev-en .ev-en-title strong{display:inline-block;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--primary-2)}
+
+/* Önemli bilgilendirme (hakları saklıdır) */
+.legal-note{margin-top:36px;padding:16px 20px;border:1px solid #d6e6ef;border-left:4px solid var(--primary-2);border-radius:10px;background:#fff;font-size:.9rem;color:var(--muted)}
+.legal-note h4{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--primary-text);margin-bottom:6px}
+.legal-note ul{margin:0;padding-left:18px}
+.legal-note li{margin:4px 0;line-height:1.55}
