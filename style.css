@@ -476,3 +476,6 @@ html.modal-open{overflow:hidden}
 .legal-note h4{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--primary-text);margin-bottom:6px}
 .legal-note ul{margin:0;padding-left:18px}
 .legal-note li{margin:4px 0;line-height:1.55}
+/* İki mekân */
+.venue-tag{display:inline-block;margin:0 0 10px!important;padding:5px 12px;border-radius:999px;background:#F6EFD9;color:#7A5B12;font-weight:700;font-size:.85rem}
+.map-wrap.venue-2{margin-top:44px;padding-top:44px;border-top:1px solid #e3eaf0}
